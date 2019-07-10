@@ -21,6 +21,8 @@ Configuration:
    * Desktop software: [Hikvision's iVMS-4200 software](https://www.hikvision.com/en/Support/Downloads/Client-Software) appears to mostly work on macOS and Windows.
    * ONVIF: works in limited testing. Likely doesn't support all features of the camera.
 
+Reliability: these cameras occasionally error out and reconnect after a few seconds. Sometimes this happens zero or one time a day; sometimes a dozen or more, perhaps depending on heat. A typical error looks like: `pts not monotonically increasing; got 680983216 then 680977948`.
+
 On-camera motion detection: In progress (see [issue #29](https://github.com/scottlamb/moonfire-nvr/issues/29)). There are various APIs for this:
 
   1. Hikvision's proprietary API, described in [IP Surveillance API User Guide, Version 2.0, Revision 4, 2013-12](https://manualzz.com/doc/25961645/isapi). The experimental [camera-motion](https://github.com/scottlamb/moonfire-playground/tree/master/camera-motion) program uses this successfully.
