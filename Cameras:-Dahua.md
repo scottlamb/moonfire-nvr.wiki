@@ -14,7 +14,9 @@ Audio encoding: Not yet supported—regardless of your settings, Moonfire NVR wo
 
 Motion detection: In progress (see [issue #29](https://github.com/scottlamb/moonfire-nvr/issues/29)). There are various APIs for this:
 
-  1. Dahua's proprietary API, described [here](https://www.telecamera.ru/bitrix/components/bitrix/forum.interface/show_file.php?fid=1022477&action=download). The experimental [camera-motion](https://github.com/scottlamb/moonfire-playground/tree/master/camera-motion) program uses this successfully.
+  1. Dahua's proprietary API, described [here](https://www.telecamera.ru/bitrix/components/bitrix/forum.interface/show_file.php?fid=1022477&action=download). The experimental [camera-motion](https://github.com/scottlamb/moonfire-playground/tree/master/camera-motion) program uses this successfully, provided the camera has sufficiently new firmware.
+        * Firmware 2.622.0000000.18.R doesn't work. It doesn't work for other NVRs either; see [this Synology forum thread](https://forum.synology.com/enu/viewtopic.php?t=131795).
+        * [Firmware 2.622.0000000.31.R](https://ipcamtalk.com/threads/latest-new-20180813-firmware-for-dh_ipc-hx5x3x-rhea.31925/) works fine.
   2. ONVIF PullPoint API. Not recommended. This camera's support is buggy. In particular, as described in [this thread](https://ipcamtalk.com/threads/api-for-event-stream-such-as-motion-detection.36494/), the camera supports up to five active subscriptions. Each time a connection is abruptly lost (such as if the NVR machine loses power), one of these is "leaked" until a timeout frustratingly far in the future.
   3. ONVIF Basic Subscriptions. Not tried. This is a poor API, as described [here](http://community.geniusvision.net/platform/cprndr/ta/onvifimpfaq/entry-h.tt7i90tcrqic.html).
   4. ONVIF/RTSP Metadata Streams. These appear to work on this camera, as described [here](https://stackoverflow.com/questions/54664094/vnd-onvif-metadata-setmetadataconfiguration-with-dahua-cameras). Moonfire NVR doesn't support configuring or using them. It might someday.
