@@ -26,6 +26,7 @@ A few things to consider:
    * CPU speed. Again, Moonfire NVR is undemanding to run, but compiling it on the Raspberry Pi is noticeably slow. Intel processors are still the best.
    * USB3. On-NVR motion detection is still unimplemented (see [issue #30](https://github.com/scottlamb/moonfire-nvr/issues/30)) but likely will work best with a [Coral USB Accelerator](https://coral.withgoogle.com/products/accelerator/) or similar plugged into a USB port. You'll likely also connect the hard drive via USB. USB2 bandwidth would be tight, so look for systems with at least two USB3 ports.
    * Real-time clock with battery backup. It's best if your system can start up from power failure with no Internet connection and have an accurate time immediately. Note the Raspberry Pi 4 doesn't have a real-time clock, although [add-ons](https://learn.adafruit.com/adding-a-real-time-clock-to-raspberry-pi/overview) are available.
+   * Low power draw. You'll likely run your NVR 24x7, so larger used hardware that seems like a good bargain at first may not be so cheap in the long term.
 
 # Hard drives
 
