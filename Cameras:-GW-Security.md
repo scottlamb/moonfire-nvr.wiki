@@ -30,3 +30,9 @@ Video encoding:
 Audio encoding: Not yet supported—regardless of your settings, Moonfire NVR won't record audio. See [issue #34](https://github.com/scottlamb/moonfire-nvr/issues/34).
 
 Reliability: some of these cameras appear to lose their connection several times per day when in IR mode, perhaps due to overheating. Moonfire NVR is typically able to reconnect after about five seconds.
+
+On-camera motion detection:
+   * **not supported**. A [Wireshark](https://www.wireshark.org/) packet capture of a working setup with GW Security's own NVR might help.
+   * ONVIF PullPoint: doesn't appear to work. These requests return quickly with no notifications at first, then just close the HTTP connection.
+   * ONVIF/RTSP `vnd.onvif.metadata` streams: apparently unsupported. `GetMetadataStreams` returns no streams, and I don't see any way to create one. (`AddMetadataStream` adds an existing stream to a profile; it doesn't create a stream.)
+   * proprietary event monitoring API: I can't find any documentation about one.
