@@ -1,4 +1,4 @@
-Note: Moonfire NVR will run on almost any hardware, under Linux, macOS, or likely any other POSIX-compatible system. It should support recording (if not on-camera motion detection) from any RTSP camera. And its "minimum viable product" is still in progress. Those are all good reasons to try it on hardware you already own before spending money!
+Note: Moonfire NVR will run on almost any hardware, under Linux, macOS, or likely any other POSIX-compatible system. It should support recording (if not on-camera motion detection) from any RTSP camera. And it currently has only one developer working very part-time toward its "minimum viable product". Those are all good reasons to try it on hardware you already own before spending money!
 
 # Full example setup
 
