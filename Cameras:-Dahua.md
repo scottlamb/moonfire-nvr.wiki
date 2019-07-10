@@ -1,6 +1,6 @@
 # Dahua IPC-HDW5231R-Z
 
-This is a popular model on the ipcamtalk.com forums (see [thread](https://ipcamtalk.com/threads/dahua-starlight-varifocal-turret-ipc-hdw5231r-z.14683/)).
+This has been a popular model on the ipcamtalk.com forums for a while (see [thread](https://ipcamtalk.com/threads/dahua-starlight-varifocal-turret-ipc-hdw5231r-z.14683/)), though as of 2019 there are some newer cameras to consider.
 
 RTSP paths:
    * main stream: `/cam/realmonitor?channel=1&subtype=0`
