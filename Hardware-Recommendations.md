@@ -48,4 +48,4 @@ Look for a switch with:
 
 # Cameras
 
-Look at the [IP Cam Talk Cliff Notes](https://ipcamtalk.com/wiki/ip-cam-talk-cliff-notes/) for suggestions.
+Look at the [IP Cam Talk Cliff Notes](https://ipcamtalk.com/wiki/ip-cam-talk-cliff-notes/) and browse their [IP Cameras forum](https://ipcamtalk.com/forums/ip-cameras.4/). Look at the "Cameras: *&lt;brand&gt;*" pages here for any Moonfire NVR-specific notes, but any newer Dahua or Hikvision camera is likely to work reasonably well with Moonfire NVR.
