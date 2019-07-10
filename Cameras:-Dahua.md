@@ -19,7 +19,7 @@ Video encoding: Moonfire NVR supports the H.264H mode (not H.265 yet; see [issue
 
 Audio encoding: Not yet supported—regardless of your settings, Moonfire NVR won't record audio. See [issue #34](https://github.com/scottlamb/moonfire-nvr/issues/34).
 
-Motion detection: In progress (see [issue #29](https://github.com/scottlamb/moonfire-nvr/issues/29)). There are various APIs for this:
+On-camera motion detection: In progress (see [issue #29](https://github.com/scottlamb/moonfire-nvr/issues/29)). There are various APIs for this:
 
   1. Dahua's proprietary API, described [here](https://www.telecamera.ru/bitrix/components/bitrix/forum.interface/show_file.php?fid=1022477&action=download). The experimental [camera-motion](https://github.com/scottlamb/moonfire-playground/tree/master/camera-motion) program uses this successfully, provided the camera has sufficiently new firmware.
         * Firmware 2.622.0000000.18.R doesn't work. It doesn't work for other NVRs either; see [this Synology forum thread](https://forum.synology.com/enu/viewtopic.php?t=131795).
