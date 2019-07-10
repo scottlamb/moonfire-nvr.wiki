@@ -1,0 +1,29 @@
+# Hikvision DS-2CD2032
+
+This model was released in 2013; it's long since been surpassed in video quality. However, if you own one, it does work with Moonfire NVR.
+
+See [review thread](http://www.networkcameracritic.com/?p=1444) on networkcameracritic.com.
+
+This camera model is resold under a couple other names:
+
+   * Lorex MCNB2151
+   * Swann SWNHD-820CAM
+
+RTSP paths:
+
+   * main stream: `/Streaming/Channels/1`
+   * sub stream: `/Streaming/Channels/2`
+
+Security: as with many cheap cameras, this one is hopelessly insecure. Moonfire NVR's author has it installed on a separate LAN segment such that the NVR can initiate TCP connections to the camera, but the camera can not initiate connections to the NVR, LAN, or Internet.
+
+Configuration:
+   * Web UI: partially functional in a modern web browser. For full support (including viewing the streams and configuring on-camera motion detection) you need an old web browser. Moonfire NVR's author uses a Windows 10 virtual machine with Internet Explorer and Dahua's ActiveX plugin.
+   * Desktop software: [Hikvision's iVMS-4200 software](https://www.hikvision.com/en/Support/Downloads/Client-Software) appears to mostly work on macOS and Windows.
+   * ONVIF: works in limited testing. Likely doesn't support all features of the camera.
+
+On-camera motion detection: In progress (see [issue #29](https://github.com/scottlamb/moonfire-nvr/issues/29)). There are various APIs for this:
+
+  1. Hikvision's proprietary API, described in [IP Surveillance API User Guide, Version 2.0, Revision 4, 2013-12](https://manualzz.com/doc/25961645/isapi). The experimental [camera-motion](https://github.com/scottlamb/moonfire-playground/tree/master/camera-motion) program uses this successfully.
+  2. ONVIF PullPoint API. The camera appears to support this properly. Moonfire NVR doesn't currently implement it.
+  3. ONVIF Basic Subscriptions. Untested. This is a poor API, as described [here](http://community.geniusvision.net/platform/cprndr/ta/onvifimpfaq/entry-h.tt7i90tcrqic.html).
+  4. ONVIF/RTSP Metadata Streams. These appear to work on this camera, as described [here](https://stackoverflow.com/questions/54664094/vnd-onvif-metadata-setmetadataconfiguration-with-dahua-cameras). Moonfire NVR doesn't support configuring or using them. It might someday.
