@@ -38,7 +38,7 @@ Look for a switch with:
    * [PoE](https://en.wikipedia.org/wiki/Power_over_Ethernet) ports for the cameras. Note it's common for switches to have PoE on only some ports; make sure there are enough for your planned camera use. You don't need gigabit Ethernet for the cameras; "fast Ethernet" (100 Mbit/sec) is plenty.
    * at least 1 gigabit Ethernet port. You will connect the switch to your NVR and/or to the rest of your LAN.
         * if you connect the switch only to your NVR, you'll also need a second network interface on the NVR to connect it to your LAN. A [USB Gigabit Ethernet Adapter](https://www.amazon.com/Cable-Matters-Ethernet-Adapter-Supporting/dp/B00BBD7NFU) might do if you have a free USB3 port.
-        * if you connect the camera switch to your main home switch, check if your main home switch supports VLANs. Cameras tend to be very insecure; the ideal setup isolates them to a VLAN which can't access the Internet or other network devices in your home.
+        * if you connect the camera switch to your main home switch, check if your main home switch supports VLANs. Cameras tend to be very insecure; the ideal setup isolates them to a VLAN which can't access the Internet or other network devices in your home. An inexpensive [OpenWRT](https://openwrt.org/)-capable wireless router can fill this role.
         * if you connect the camera switch _only_ to the rest of your network, make sure you have a second free port on your main switch to plug in the NVR.
    * fanless operation or quiet fans. Some PoE switches can be uncomfortably loud for a home closet.
    * a good warranty.
