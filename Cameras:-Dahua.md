@@ -8,6 +8,13 @@ RTSP paths:
    * main stream: `/cam/realmonitor?channel=1&subtype=0`
    * sub stream: `/cam/realmonitor?channel=1&subtype=0`
 
+Security: as with many cheap cameras, this one is hopelessly insecure. Moonfire NVR's author has it installed on a separate LAN segment such that the NVR can initiate TCP connections to the camera, but the camera can not initiate connections to the NVR, LAN, or Internet. See also the [Dahua Camera Best Practices](https://ipcamtalk.com/wiki/ip-cam-talk-cliff-notes/#dahua-camera-best-practices) on ipcamtalk.com.
+
+Configuration:
+   * Web UI: partially functional in a modern web browser. For full support (including viewing the streams and configuring on-camera motion detection) you need an old web browser. Moonfire NVR's author uses a Windows 10 virtual machine with Internet Explorer and Dahua's ActiveX plugin.
+   * Desktop software: Dahua's SmartPSS software appears to mostly work on macOS and Windows.
+   * ONVIF: works in limited testing. Likely doesn't support all features of the camera, such as toggling "Smart Codec" mode.
+
 Video encoding: Moonfire NVR supports the H.264H mode (not H.265 yet; see [issue #33](https://github.com/scottlamb/moonfire-nvr/issues/33)). "Smart Codec" appears to work correctly (see [issue #41](https://github.com/scottlamb/moonfire-nvr/issues/41)).
 
 Audio encoding: Not yet supported—regardless of your settings, Moonfire NVR won't record audio. See [issue #34](https://github.com/scottlamb/moonfire-nvr/issues/34).
