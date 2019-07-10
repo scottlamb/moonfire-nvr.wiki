@@ -1,6 +1,4 @@
-# Cameras: Dahua
-
-## Dahua IPC-HDW5231R-Z
+# Dahua IPC-HDW5231R-Z
 
 This is a popular model on the ipcamtalk.com forums (see [thread](https://ipcamtalk.com/threads/dahua-starlight-varifocal-turret-ipc-hdw5231r-z.14683/)).
 
