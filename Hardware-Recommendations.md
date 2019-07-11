@@ -32,7 +32,7 @@ A few things to consider:
 
 Any hard drive will likely work. In particular, you do _not_ need drives advertised for surveillance use, and you do _not_ need 7200-rpm drives. If connecting via USB, prefer USB3 over USB2. Large capacity, long warranties, and enclosures with good cooling are nice to have.
 
-You might buy an internal hard drive and USB3 enclosure separately. If so, consider a [2-bay enclosure](https://www.amazon.com/Inateck-Dual-Bay-Docking-Function-FD2002/dp/B00N1KXE9K). This gives you the ability to add a second hard drive or put your database on a [SATA SSD](https://www.amazon.com/Crucial-BX500-240GB-2-5-Inch-Internal/dp/B07G3KRZBY) rather than the slower and less reliable SD-Card or eMMC common with ARM SBCs.
+You might buy an internal hard drive and USB3 enclosure separately. If so, consider a [2-bay enclosure](https://www.amazon.com/Inateck-Docking-Station-Offline-Function/dp/B06XYL599P/). This gives you the ability to add a second hard drive or put your database on a [SATA SSD](https://www.amazon.com/Crucial-BX500-240GB-2-5-Inch-Internal/dp/B07G3KRZBY) rather than the slower and less reliable SD-Card or eMMC common with ARM SBCs.
 
 # PoE switches
 
