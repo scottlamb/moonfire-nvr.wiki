@@ -30,9 +30,23 @@ A few things to consider:
 
 # Hard drives
 
-Any hard drive will likely work. In particular, you do _not_ need drives advertised for surveillance use, and you do _not_ need 7200-rpm drives. If connecting via USB, prefer USB3 over USB2. Large capacity, long warranties, and enclosures with good cooling are nice to have.
+Avoid:
 
-You might buy an internal hard drive and USB3 enclosure separately. If so, consider a [2-bay enclosure](https://www.amazon.com/Inateck-Docking-Station-Offline-Function/dp/B06XYL599P/). This gives you the ability to add a second hard drive or put your database on a [SATA SSD](https://www.amazon.com/Crucial-BX500-240GB-2-5-Inch-Internal/dp/B07G3KRZBY) rather than the slower and less reliable SD-Card or eMMC common with ARM SBCs.
+   * [SMR (shingled magnetic recording)](https://en.wikipedia.org/wiki/Shingled_magnetic_recording), particularly if you will be recording more than eight streams (eg the main and sub streams of more than four cameras) to the drive. Note drives may not advertise if they use SMR or not, so try online searches for the model number and SMR. For example, the [Seagate ST4000DM004](https://www.seagate.com/www-content/product-content/barracuda-fam/barracuda-new/en-us/docs/100805918d.pdf) is not advertised as SMR, but [a Google search for `ST400DM004 SMR`](https://www.google.com/search?q=ST4000DM004+SMR) reveals several threads in which folks conclude from its observed performance, areal density, and cache sizes that it is an SMR drive. If in doubt, consider a surveillance-rated drive 
+
+Look for:
+
+   * surveillance-rated drives such as the [WD Purple series](https://www.wd.com/products/internal-storage/wd-purple-surveillance-hard-drive.html) or [Seagate Skyhawk Surveillance series](https://www.seagate.com/internal-hard-drives/hdd/skyhawk/). They're not strictly necessary, but they may last longer for Moonfire NVR's workload, and they won't be SMR drives.
+   * long warranties
+   * large capacity
+
+Doesn't matter:
+
+   * rotational speed. You don't need more expensive 7200-rpm drives; 5400 rpm is fine.
+
+If connecting via USB, prefer USB3 over USB2.
+
+You might buy an internal hard drive and USB3 enclosure separately. If so, consider a [2-bay enclosure or docking station](https://www.amazon.com/Inateck-Docking-Station-Offline-Function/dp/B06XYL599P/). This gives you the ability to add a second hard drive or put your database on a [SATA SSD](https://www.amazon.com/Crucial-BX500-240GB-2-5-Inch-Internal/dp/B07G3KRZBY) rather than the slower and less reliable SD-Card or eMMC common with ARM single-board computers.
 
 # PoE switches
 
