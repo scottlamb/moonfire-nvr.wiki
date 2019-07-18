@@ -13,7 +13,7 @@ Here's an example setup with prices as of 10 Jul 2019. It totals $800, includes 
 
 There are a variety of machines which would work well:
 
-  1. [Raspberry Pi 4 Model B](https://www.raspberrypi.org/products/raspberry-pi-4-model-b/), 2 GiB or 4 GiB models. This is the cheapest hardware you're likely to find. You'll need a board, case, power supply, flash card, USB enclosure, and hard drive. Consider buying and installing a real-time clock module as well.
+  1. [Raspberry Pi 4 Model B](https://www.raspberrypi.org/products/raspberry-pi-4-model-b/), 2 GiB or 4 GiB models. This is the cheapest hardware you're likely to find. You'll need a board, case, power supply, flash card, USB enclosure, and hard drive. Consider buying and installing a real-time clock module. [This blog entry](https://www.jeffgeerling.com/blog/2019/raspberry-pi-4-needs-fan-heres-why-and-how-you-can-add-one) suggests you'll also want a fan.
   2. [ODROID-N2](https://www.hardkernel.com/shop/odroid-n2-with-4gbyte-ram/). This machine is noticeably faster and has a real-time clock built-in. You'll also need the power supply, case, RTC backup battery, and flash (eMMC or perhaps a SATA SSD alongside your hard drive in a 2-bay USB SATA enclosure).
   3. [Google Coral Dev Board](https://coral.withgoogle.com/products/dev-board/). This machine is noticeably pricier than the ODROID-N2 for a similar CPU, but it has a built-in neural processing unit which Moonfire NVR will likely take advantage of in the future.
   4. [NVIDIA Jetson Nano](https://developer.nvidia.com/embedded/jetson-nano-developer-kit). NVIDIA's reputation for support is not as good, but this has a nice CPU and some GPU power for possible use in machine learning. 
