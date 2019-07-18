@@ -2,12 +2,12 @@ Note: Moonfire NVR will run on almost any hardware, under Linux, macOS, or likel
 
 # Full example setup
 
-Here's an example setup with prices as of 10 Jul 2019. It totals $825, includes 4 cameras, and has room for expansion. You'll also need: some determination, Ethernet cables, 1 or 2 free ports on your main home switch, and the effort to wire the cameras through your walls. You may also want: a fan and real-time clock for the Raspberry Pi.
+Here's an example setup with prices as of 10 Jul 2019. It totals $819, includes 4 cameras, and has room for expansion. You'll also need: some determination, Ethernet cables, 1 or 2 free ports on your main home switch, and the effort to wire the cameras through your walls. You may also want: a fan and real-time clock for the Raspberry Pi.
 
    * $100: [Raspberry Pi 4 Starter Kit, 4 GB RAM, 32 GB flash](https://www.canakit.com/raspberry-pi-4-starter-kit.html)
    * $105: [WD Purple 4TB Surveillance Hard Drive](https://www.amazon.com/Purple-4TB-Surveillance-Hard-Drive)
    * $30: [Inateck SATA Hard Drive Docking Station, USB 3.0 SSD Docking Station, Dual Bay, FD2005](https://www.amazon.com/Inateck-Docking-Station-Offline-Function/dp/B06XYL599P/)
-   * $70: [BV-Tech 10 Port PoE+ Switch](https://www.amazon.com/BV-Tech-Industrial-Switch-Gigabit-Ethernet/dp/B075FZQX14)
+   * $64: [Amcrest Gigabit Uplink 9-Port Poe+ Ethernet Switch with Metal Housing](https://www.amazon.com/Amcrest-Gigabit-Ethernet-Housing-AGPS9E8P-AT-96/dp/B073V4QRXQ)
    * 4 X $130: [EmpireTech IP Camera IPC-HDW2231R-ZS 2MP Starlight IR Eyeball Network Camera English Version](https://www.amazon.com/EmpireTech-IPC-HDW2231R-ZS-Starlight-Eyeball-Network/dp/B07DRC93S8)
 
 # NVR machine
