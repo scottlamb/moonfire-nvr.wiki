@@ -50,7 +50,7 @@ You might buy an internal hard drive and USB3 enclosure separately. If so, consi
 
 # PoE switches
 
-YuanLey has a couple models that are quite inexpensive for their specifications:
+YuanLey has a couple models that are quite inexpensive for their specifications (but I haven't tried them, and it's unclear how or even [if](https://www.youtube.com/watch?v=uvqkHI4sCNM) their VLAN feature works):
 
    * [YuanLey 8 Port PoE Switch, 2 UpLink Gigabit, PoE Plus 802.3af/at, 120W Built-in Power, Vlan Up to 250m, Metal Plug & Play Network Switch](https://www.amazon.com/YuanLey-Ethernet-Gigabit-1000Mbps-Unmanaged/dp/B07H8YN9C3)
    * [YuanLey 16 Port PoE Switch, 2 Uplink Gigabit, 1 SFP Port, 250W Built-in Power, 802.3af/at, Rackmount Unmanaged Plug and Play](https://www.amazon.com/YuanLey-Ethernet-1000Mbps-Rackmount-Unmanaged/dp/B07FR42VYH)
