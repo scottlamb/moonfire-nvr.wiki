@@ -32,13 +32,13 @@ A few things to consider:
 
 Avoid:
 
-   * [SMR (shingled magnetic recording)](https://en.wikipedia.org/wiki/Shingled_magnetic_recording), particularly if you will be recording more than eight streams (eg the main and sub streams of more than four cameras) to the drive. Note drives may not advertise if they use SMR or not, so try online searches for the model number and SMR. For example, the [Seagate ST4000DM004](https://www.seagate.com/www-content/product-content/barracuda-fam/barracuda-new/en-us/docs/100805918d.pdf) is not advertised as SMR, but [a Google search for `ST400DM004 SMR`](https://www.google.com/search?q=ST4000DM004+SMR) reveals several threads in which folks conclude from its observed performance, areal density, and cache sizes that it is an SMR drive. If in doubt, consider a surveillance-rated drive 
+   * [SMR (shingled magnetic recording)](https://en.wikipedia.org/wiki/Shingled_magnetic_recording), particularly if you will be recording more than eight streams (eg the main and sub streams of more than four cameras) to the drive. Drives may not advertise if they use SMR or not, so try online searches for the model number and SMR. For example, the [Seagate ST4000DM004](https://www.seagate.com/www-content/product-content/barracuda-fam/barracuda-new/en-us/docs/100805918d.pdf) is not advertised as SMR, but [a Google search for `ST400DM004 SMR`](https://www.google.com/search?q=ST4000DM004+SMR) reveals several threads in which folks conclude from its observed performance, areal density, and cache sizes that it is an SMR drive.
 
 Look for:
 
-   * surveillance-rated drives such as the [WD Purple series](https://www.wd.com/products/internal-storage/wd-purple-surveillance-hard-drive.html) or [Seagate Skyhawk Surveillance series](https://www.seagate.com/internal-hard-drives/hdd/skyhawk/). They're not strictly necessary, but they may last longer for Moonfire NVR's workload, and they won't be SMR drives.
-   * long warranties
-   * large capacity
+   * surveillance-rated drives such as the [WD Purple series](https://www.wd.com/products/internal-storage/wd-purple-surveillance-hard-drive.html) or [Seagate Skyhawk Surveillance series](https://www.seagate.com/internal-hard-drives/hdd/skyhawk/). They're not strictly necessary, but they may last longer for Moonfire NVR's workload, and they don't use SMR.
+   * large capacity.
+   * long warranties.
 
 Doesn't matter:
 
