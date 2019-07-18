@@ -2,12 +2,12 @@ Note: Moonfire NVR will run on almost any hardware, under Linux, macOS, or likel
 
 # Full example setup
 
-Here's an example setup with prices as of 10 Jul 2019. It totals $819, includes 4 cameras, and has room for expansion. You'll also need: some determination, Ethernet cables, 1 or 2 free ports on your main home switch, and the effort to wire the cameras through your walls. You may also want: a fan and real-time clock for the Raspberry Pi.
+Here's an example setup with prices as of 10 Jul 2019. It totals $810, includes 4 cameras, and has room for expansion. You'll also need: some determination, Ethernet cables, 1 or 2 free ports on your main home switch, and the effort to wire the cameras through your walls. You may also want: a fan and real-time clock for the Raspberry Pi.
 
    * $100: [Raspberry Pi 4 Starter Kit, 4 GB RAM, 32 GB flash](https://www.canakit.com/raspberry-pi-4-starter-kit.html)
    * $105: [WD Purple 4TB Surveillance Hard Drive](https://www.amazon.com/Purple-4TB-Surveillance-Hard-Drive)
    * $30: [Inateck SATA Hard Drive Docking Station, USB 3.0 SSD Docking Station, Dual Bay, FD2005](https://www.amazon.com/Inateck-Docking-Station-Offline-Function/dp/B06XYL599P/)
-   * $64: [Amcrest Gigabit Uplink 9-Port Poe+ Ethernet Switch with Metal Housing](https://www.amazon.com/Amcrest-Gigabit-Ethernet-Housing-AGPS9E8P-AT-96/dp/B073V4QRXQ)
+   * $55: [YuanLey 8 Port PoE Switch, 2 UpLink Gigabit, PoE Plus 802.3af/at, 120W Built-in Power, Vlan Up to 250m, Metal Plug & Play Network Switch](https://www.amazon.com/YuanLey-Ethernet-Gigabit-1000Mbps-Unmanaged/dp/B07H8YN9C3)
    * 4 X $130: [EmpireTech IP Camera IPC-HDW2231R-ZS 2MP Starlight IR Eyeball Network Camera English Version](https://www.amazon.com/EmpireTech-IPC-HDW2231R-ZS-Starlight-Eyeball-Network/dp/B07DRC93S8)
 
 # NVR machine
@@ -50,16 +50,24 @@ You might buy an internal hard drive and USB3 enclosure separately. If so, consi
 
 # PoE switches
 
+YuanLey has a couple models that are quite inexpensive for their specifications:
+
+   * [YuanLey 8 Port PoE Switch, 2 UpLink Gigabit, PoE Plus 802.3af/at, 120W Built-in Power, Vlan Up to 250m, Metal Plug & Play Network Switch](https://www.amazon.com/YuanLey-Ethernet-Gigabit-1000Mbps-Unmanaged/dp/B07H8YN9C3)
+   * [YuanLey 16 Port PoE Switch, 2 Uplink Gigabit, 1 SFP Port, 250W Built-in Power, 802.3af/at, Rackmount Unmanaged Plug and Play](https://www.amazon.com/YuanLey-Ethernet-1000Mbps-Rackmount-Unmanaged/dp/B07FR42VYH)
+
+There's a [PoE switch suggestion list](https://ipcamtalk.com/threads/poe-switch-suggestion-list.23070/) thread on ipcamtalk.
+
 Look for a switch with:
 
    * [PoE](https://en.wikipedia.org/wiki/Power_over_Ethernet) ports for the cameras. Note it's common for switches to have PoE on only some ports; make sure there are enough for your planned camera use. You don't need gigabit Ethernet for the cameras; "fast Ethernet" (100 Mbit/sec) is plenty.
-   * at least 1 gigabit Ethernet port. You will connect the switch to your NVR and/or to the rest of your LAN.
+   * at least free port to connect to the NVR and/or to the rest of your LAN.
         * be careful: many switches have uplink switches that are 1000baseX (for fiber optic cabling) rather than 1000baseT (for more familiar cat6 cables and RJ-45 connectors). You'll need matching hardware to use them. Additionally, sometimes there's a pair of ports of different types where only one can be used at a time.
         * if you connect the switch only to your NVR, you'll also need a second network interface on the NVR to connect it to your LAN. The Raspberry Pi 4's built-in wifi module could work. A [USB Gigabit Ethernet Adapter](https://www.amazon.com/Cable-Matters-Ethernet-Adapter-Supporting/dp/B00BBD7NFU) could work if you have a free USB3 port.
         * if you connect the camera switch to your main home switch, check if your main home switch supports VLANs. Cameras tend to be very insecure; the ideal setup isolates them to a VLAN which can't access the Internet or other network devices in your home. An inexpensive [OpenWRT](https://openwrt.org/)-capable wireless router can fill this role.
         * if you connect the camera switch _only_ to the rest of your network, make sure you have a second free port on your main switch to plug in the NVR.
+        * prefer gigabit Ethernet—the total bandwidth of your cameras to the NVR will probably be under 100 Mbit/sec unless you have 16 or more cameras, but you may want faster transfer between the NVR and your LAN.
    * fanless operation or quiet fans. Some PoE switches can be uncomfortably loud for a home closet.
-   * a good warranty.
+   * nice-to-have: a good warranty. However, name-brand PoE switches are costly enough that it may be worth just rolling the dice.
    * nice-to-have: VLAN support and a port for both your NVR and the rest of your network.
 
 # Cameras
