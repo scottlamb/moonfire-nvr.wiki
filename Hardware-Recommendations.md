@@ -16,7 +16,7 @@ Here are some machines which would work well:
   1. [Raspberry Pi 4 Model B](https://www.raspberrypi.org/products/raspberry-pi-4-model-b/), 2 GiB or 4 GiB models. This is the cheapest hardware you're likely to find. You'll need a board, case, power supply, flash card, USB enclosure, and hard drive. Consider buying and installing a real-time clock module. [This blog entry](https://www.jeffgeerling.com/blog/2019/raspberry-pi-4-needs-fan-heres-why-and-how-you-can-add-one) suggests you'll also want a fan.
   2. [ODROID-N2](https://www.hardkernel.com/shop/odroid-n2-with-4gbyte-ram/). This machine is noticeably faster than the Raspberry Pi 4 and has a real-time clock built-in. You'll also need the power supply, case, RTC backup battery, and flash (eMMC or perhaps a SATA SSD alongside your hard drive in a 2-bay USB SATA enclosure).
   3. [Google Coral Dev Board](https://coral.withgoogle.com/products/dev-board/). This machine is noticeably pricier than the ODROID-N2 for a similar CPU, but it has a built-in neural processing unit which Moonfire NVR will likely take advantage of in the future.
-  4. a used [Intel NUC](https://www.ebay.com/b/Intel-NUC-PC-Desktops-All-In-One-Computers/179/bn_55175764). New Intel NUCs are considerably more expensive than new ARM single-board computers. But you can likely find a used older model for $200–$300 with RAM, SSD, case, and power supply included that will be considerably faster than brand-new ARM hardware.
+  4. a used [Intel NUC](https://www.ebay.com/b/Intel-NUC-PC-Desktops-All-In-One-Computers/179/bn_55175764). New Intel NUCs are considerably more expensive than new ARM single-board computers. But you can likely find a used older model for $200–$300 with RAM, SSD, case, and power supply included that will be considerably faster than brand-new ARM SBCs.
 
 A few things to consider:
 
@@ -24,7 +24,7 @@ A few things to consider:
    * RAM. Moonfire NVR can run on a 1 GiB machine. However, given that there there are no prebuilt binaries available yet, you will also need to compile it. 1 GiB may not be enough, or you may have to use [zram](https://en.wikipedia.org/wiki/Zram) or swap to stretch it. 2 GiB should work; 4 GiB is very comfortable.
    * CPU speed. Again, Moonfire NVR is undemanding to run, but compiling it on the Raspberry Pi is noticeably slow. Intel processors are still the best.
    * USB3. On-NVR motion detection is still unimplemented (see [issue #30](https://github.com/scottlamb/moonfire-nvr/issues/30)) but likely will work best with a [Coral USB Accelerator](https://coral.withgoogle.com/products/accelerator/) or similar plugged into a USB port. You'll likely also connect the hard drive via USB. USB2 bandwidth would be tight, so look for systems with at least two USB3 ports.
-   * Real-time clock with battery backup. It's best if your system can start up from power failure with no Internet connection and have an accurate time immediately. Note the Raspberry Pi 4 doesn't have a real-time clock, although [add-ons](https://learn.adafruit.com/adding-a-real-time-clock-to-raspberry-pi/overview) are available.
+   * Real-time clock with battery backup. It's best if your system can start up from power failure with no Internet connection and have an accurate time immediately.
    * Low power draw. You'll likely run your NVR 24x7, so larger used hardware that seems like a good bargain at first may not be so cheap in the long term.
 
 # Hard drives
