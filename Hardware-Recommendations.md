@@ -33,7 +33,7 @@ Consider carefully:
 
 * [SMR (shingled magnetic recording)](https://en.wikipedia.org/wiki/Shingled_magnetic_recording)
   * Pro: these drives are cheap.
-  * Con: you have to be careful to ensure they can keep up with your workload. As a rule of thumb, they can probably handle the main and sub streams of 2 cameras; more may cause problems. Look at the specification sheet's "rated workload" (in terabytes per year), divide by 3.9 to approximate Mbps, and compare to what you're recording. Eg 55 TB/year is a bit more than 14 Mbps, enough to handle two cameras that each have a 6 Mbps main stream and a 1 Mbps sub stream.
+  * Con: you have to be careful to ensure they can keep up with your workload. As a rule of thumb, they can probably handle the main and sub streams of 2 cameras; more may cause problems. Look at the specification sheet's "rated workload" (in terabytes per year), divide by 4 to approximate Mbps, and compare to what you're recording. Eg 55 TB/year is about 14 Mbps, or two cameras with their main streams capped to 6 Mbps and their sub streams capped to 1 Mbps.
   * Drives may not advertise if they use SMR or not, so try online searches for the model number and SMR. For example, the [Seagate ST4000DM004](https://www.seagate.com/www-content/product-content/barracuda-fam/barracuda-new/en-us/docs/100805918d.pdf) is not advertised as SMR, but [a Google search for "ST400DM004 SMR"](https://www.google.com/search?q=ST4000DM004+SMR) reveals several threads in which folks conclude from its observed performance, per-platter density, cache size, and rated workload that it is an SMR drive.
   * After setting up Moonfire NVR with the drive, run `iostat -dx 10` and watch the `%util` column. If goes over 10%, you're pushing the drive's limits.
 
