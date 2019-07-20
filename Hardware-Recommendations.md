@@ -5,7 +5,7 @@ Note: Moonfire NVR will run on almost any hardware, under Linux, macOS, or likel
 Here's an example setup with prices as of 10 Jul 2019. It totals $810, includes 4 cameras, and has room for expansion. You'll also need: some determination, Ethernet cables, a free port on your main home switch, and the effort to wire the cameras through your walls. You may also want: a fan and real-time clock for the Raspberry Pi.
 
    * $100: [Raspberry Pi 4 Starter Kit, 4 GB RAM, 32 GB flash](https://www.canakit.com/raspberry-pi-4-starter-kit.html)
-   * $105: [WD Purple 4TB Surveillance Hard Drive](https://www.amazon.com/Purple-4TB-Surveillance-Hard-Drive)
+   * $105: [WD Purple 4TB Surveillance Hard Drive](https://www.amazon.com/Purple-4TB-Surveillance-Hard-Drive/dp/B071KVB4F8/)
    * $30: [Inateck SATA Hard Drive Docking Station, USB 3.0 SSD Docking Station, Dual Bay, FD2005](https://www.amazon.com/Inateck-Docking-Station-Offline-Function/dp/B06XYL599P/)
    * $55: [YuanLey 8 Port PoE Switch, 2 UpLink Gigabit, PoE Plus 802.3af/at, 120W Built-in Power, Vlan Up to 250m, Metal Plug & Play Network Switch](https://www.amazon.com/YuanLey-Ethernet-Gigabit-1000Mbps-Unmanaged/dp/B07H8YN9C3)
    * 4 X $130: [EmpireTech IP Camera IPC-HDW2231R-ZS 2MP Starlight IR Eyeball Network Camera English Version](https://www.amazon.com/EmpireTech-IPC-HDW2231R-ZS-Starlight-Eyeball-Network/dp/B07DRC93S8)
@@ -30,9 +30,13 @@ A few things to consider:
 
 # Hard drives
 
-Avoid:
+Consider carefully:
 
-   * [SMR (shingled magnetic recording)](https://en.wikipedia.org/wiki/Shingled_magnetic_recording), particularly if you will be recording more than eight streams (eg the main and sub streams of more than four cameras) to the drive. Drives may not advertise if they use SMR or not, so try online searches for the model number and SMR. For example, the [Seagate ST4000DM004](https://www.seagate.com/www-content/product-content/barracuda-fam/barracuda-new/en-us/docs/100805918d.pdf) is not advertised as SMR, but [a Google search for "ST400DM004 SMR"](https://www.google.com/search?q=ST4000DM004+SMR) reveals several threads in which folks conclude from its observed performance, per-platter density, cache size, and rated workload that it is an SMR drive.
+* [SMR (shingled magnetic recording)](https://en.wikipedia.org/wiki/Shingled_magnetic_recording)
+  * Pro: these drives are cheap.
+  * Con: you have to be careful to ensure they can keep up with your workload. As a rule of thumb, they can probably handle the main and sub streams of 2 cameras; more may cause problems. Look at the specification sheet's "rated workload" (in terabytes per year), divide by 3.9 to approximate Mbps, and compare to what you're recording. Eg 55 TB/year is a bit more than 14 Mbps, enough to handle two cameras that each have a 6 Mbps main stream and a 1 Mbps sub stream.
+  * Drives may not advertise if they use SMR or not, so try online searches for the model number and SMR. For example, the [Seagate ST4000DM004](https://www.seagate.com/www-content/product-content/barracuda-fam/barracuda-new/en-us/docs/100805918d.pdf) is not advertised as SMR, but [a Google search for "ST400DM004 SMR"](https://www.google.com/search?q=ST4000DM004+SMR) reveals several threads in which folks conclude from its observed performance, per-platter density, cache size, and rated workload that it is an SMR drive.
+  * After setting up Moonfire NVR with the drive, run `iostat -dx 10` and watch the `%util` column. If goes over 10%, you're pushing the drive's limits.
 
 Look for:
 
@@ -50,7 +54,7 @@ You might buy an internal hard drive and USB3 enclosure separately. If so, consi
 
 # PoE switches
 
-YuanLey has a couple models that are quite inexpensive for their specifications (but I haven't tried them, and it's unclear how or even [if](https://www.youtube.com/watch?v=uvqkHI4sCNM) their VLAN feature works):
+YuanLey has a couple models that are quite inexpensive for their specifications. (Note however this writer hasn't tried them, and their VLAN functionality is [unusual](https://www.amazon.com/ask/questions/Tx348IYQYSJ432L?_encoding=UTF8&sort=helpful&ref_=pe_623860_70668520_ans_notf_saa_aas) if not [broken](https://www.youtube.com/watch?v=uvqkHI4sCNM).)
 
    * [YuanLey 8 Port PoE Switch, 2 UpLink Gigabit, PoE Plus 802.3af/at, 120W Built-in Power, Vlan Up to 250m, Metal Plug & Play Network Switch](https://www.amazon.com/YuanLey-Ethernet-Gigabit-1000Mbps-Unmanaged/dp/B07H8YN9C3)
    * [YuanLey 16 Port PoE Switch, 2 Uplink Gigabit, 1 SFP Port, 250W Built-in Power, 802.3af/at, Rackmount Unmanaged Plug and Play](https://www.amazon.com/YuanLey-Ethernet-1000Mbps-Rackmount-Unmanaged/dp/B07FR42VYH)
