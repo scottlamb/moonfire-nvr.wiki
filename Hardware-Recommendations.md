@@ -51,9 +51,9 @@ If connecting via USB, prefer USB3 over USB2.
 
 You might buy an internal hard drive and USB3 enclosure separately. If so, consider a [2-bay enclosure or docking station](https://www.amazon.com/Inateck-Docking-Station-Offline-Function/dp/B06XYL599P/). (Note: you may have to [disable UAS](https://unix.stackexchange.com/questions/239782/connection-problem-with-usb3-external-storage-on-linux-uas-driver-problem) when using the linked model.) This gives you the ability to add a second hard drive or put your database on a [SATA SSD](https://www.amazon.com/Crucial-BX500-240GB-2-5-Inch-Internal/dp/B07G3KRZBY) rather than the slower and less reliable SD-Card or eMMC common with ARM single-board computers.
 
-# PoE switches
+# PoE switches and networking
 
-YuanLey has a couple models that are quite inexpensive for their specifications. (Note however this writer hasn't tried them, and their VLAN functionality is [unusual](https://www.amazon.com/ask/questions/Tx348IYQYSJ432L?_encoding=UTF8&sort=helpful&ref_=pe_623860_70668520_ans_notf_saa_aas) if not [broken](https://www.youtube.com/watch?v=uvqkHI4sCNM).)
+YuanLey has a couple switch models that are quite inexpensive for their specifications. (Note however this writer hasn't tried them, and their VLAN functionality is [unusual](https://www.amazon.com/ask/questions/Tx348IYQYSJ432L?_encoding=UTF8&sort=helpful&ref_=pe_623860_70668520_ans_notf_saa_aas) if not [broken](https://www.youtube.com/watch?v=uvqkHI4sCNM). They definitely don't support IEEE 802.1q VLAN tagging.)
 
    * [YuanLey 8 Port PoE Switch, 2 UpLink Gigabit, PoE Plus 802.3af/at, 120W Built-in Power, Vlan Up to 250m, Metal Plug & Play Network Switch](https://www.amazon.com/YuanLey-Ethernet-Gigabit-1000Mbps-Unmanaged/dp/B07H8YN9C3)
    * [YuanLey 16 Port PoE Switch, 2 Uplink Gigabit, 1 SFP Port, 250W Built-in Power, 802.3af/at, Rackmount Unmanaged Plug and Play](https://www.amazon.com/YuanLey-Ethernet-1000Mbps-Rackmount-Unmanaged/dp/B07FR42VYH)
@@ -65,13 +65,21 @@ Look for a switch with:
    * [PoE](https://en.wikipedia.org/wiki/Power_over_Ethernet) ports for the cameras. Note it's common for switches to have PoE on only some ports; make sure there are enough for your planned camera use. You don't need gigabit Ethernet for the cameras; "fast Ethernet" (100 Mbit/sec) is plenty.
    * one or two free ports to connect to the NVR and/or to the rest of your LAN.
         * be careful: many switches have uplink ports that are 1000baseX (for fiber optic cabling) rather than 1000baseT (for more familiar cat6 cables and RJ-45 connectors). You'll need matching hardware to use them. Additionally, sometimes there's a pair of ports of different types where only one can be used at a time.
-        * if you connect the switch only to your NVR, you'll also need a second network interface on the NVR to connect it to your LAN. The Raspberry Pi 4's built-in wifi module could work. A [USB Gigabit Ethernet Adapter](https://www.amazon.com/Cable-Matters-Ethernet-Adapter-Supporting/dp/B00BBD7NFU) could work if you have a free USB3 port.
+        * if you connect the switch only to your NVR, you'll also need a second network interface on the NVR to connect it to your LAN. 
         * if you connect the camera switch to your main home switch, check if your main home switch supports VLANs. Cameras tend to be very insecure; the ideal setup isolates them to a VLAN which can't access the Internet or other network devices in your home. An inexpensive [OpenWRT](https://openwrt.org/)-capable wireless router can fill this role.
         * if you connect the camera switch _only_ to the rest of your network, make sure you have a second free port on your main switch to plug in the NVR.
         * prefer gigabit Ethernet—the total bandwidth of your cameras to the NVR will probably be under 100 Mbit/sec unless you have 16 or more cameras, but you may want faster transfer between the NVR and your LAN.
    * fanless operation or quiet fans. Some PoE switches can be uncomfortably loud for a home closet.
    * nice-to-have: a good warranty. However, name-brand PoE switches are costly enough that it may be worth just rolling the dice.
-   * nice-to-have: VLAN support and a port for both your NVR and the rest of your network.
+   * nice-to-have: IEE 802.1q VLAN tagging support.
+
+Note that IP cameras are notoriously insecure. You'll likely want the ability to isolate them from the rest of your network. There are a few ways you could do this:
+
+*   have two NICs on your NVR. One connects to your main network; the other connects to the dedicated camera switch.
+    *   A [USB Gigabit Ethernet Adapter](https://www.amazon.com/Cable-Matters-Ethernet-Adapter-Supporting/dp/B00BBD7NFU) could work if you have a free USB3 port.
+    *   You could connect to your main network by wifi in a pinch.
+*   use a camera PoE switch with support for IEEE 802.1q VLAN tagging and at least two more ports than you have cameras. Connect one extra to your NVR and another to the rest of your network. Configure main network port under one VLAN, all the cameras under another, and use tagging to configure the NVR's port for both.
+*   use a separate main switch with support for IEEE 802.1q VLAN tagging. (A OpenWRT-based wireless router with a built-in switch would work well.) Configure the dedicated camera switch's port to use its own VLAN. Configure the NVR's port to allow talking with both VLANs via tagging.
 
 # Cameras
 
