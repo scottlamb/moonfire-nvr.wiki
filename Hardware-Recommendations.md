@@ -84,17 +84,15 @@ There's a [PoE switch suggestion list](https://ipcamtalk.com/threads/poe-switch-
 
 Look for a switch with:
 
-   * [PoE](https://en.wikipedia.org/wiki/Power_over_Ethernet) ports for the cameras. Note it's common for switches to have PoE on only some ports; make sure there are enough for your planned camera use. You don't need gigabit Ethernet for the cameras; "fast Ethernet" (100 Mbit/sec) is plenty.
-   * one or two free ports to connect to the NVR and/or to the rest of your LAN.
-        * be careful: many switches have uplink ports that are 1000baseX (for fiber optic cabling) rather than 1000baseT (for more familiar cat6 cables and RJ-45 connectors). You'll need matching hardware to use them. Additionally, sometimes there's a pair of ports of different types where only one can be used at a time.
-        * if you connect the switch only to your NVR, you'll also need a second network interface on the NVR to connect it to your LAN. 
-        * if you connect the camera switch to your main home switch, check if your main home switch supports VLANs. Cameras tend to be very insecure; the ideal setup isolates them to a VLAN which can't access the Internet or other network devices in your home. An inexpensive [OpenWRT](https://openwrt.org/)-capable wireless router can fill this role.
-        * if you connect the camera switch _only_ to the rest of your network, make sure you have a second free port on your main switch to plug in the NVR.
-        * prefer gigabit Ethernet—the total bandwidth of your cameras to the NVR will probably be under 100 Mbit/sec unless you have more than 8 cameras, but you may want faster transfer between the NVR and your LAN.
-   * sufficient per-port and total power capacity. Some PTZ (pan, tilt, zoom) cameras may need more than the standard 15.4W.
-   * fanless operation or quiet fans. Some PoE switches can be uncomfortably loud for a home closet.
-   * nice-to-have: a good warranty. However, name-brand PoE switches are costly enough that it may be worth just rolling the dice.
-   * nice-to-have: IEE 802.1q VLAN tagging support.
+*   [PoE](https://en.wikipedia.org/wiki/Power_over_Ethernet) ports for the cameras. Note it's common for switches to have PoE on only some ports; make sure there are enough for your planned camera use.
+    *   You don't need gigabit Ethernet for the cameras; "fast Ethernet" (100 Mbit/sec) is plenty.
+*   one or two free ports to connect to the NVR and/or to the rest of your LAN.
+    * be careful: many switches have uplink ports that are 1000baseX (for fiber optic cabling) or SFP (which requires an adapter) rather than 1000baseT (for more familiar cat6 cables and RJ-45 connectors). You'll need matching hardware to use them. Additionally, sometimes there's a pair of ports of different types where only one can be used at a time.
+    * prefer gigabit Ethernet—the total bandwidth of your cameras to the NVR will probably be under 100 Mbit/sec unless you have more than 8 cameras, but you may want faster transfer between the NVR and your LAN.
+*   sufficient per-port and total power capacity. Some PTZ (pan, tilt, zoom) cameras may need more than the standard 15.4W.
+*   fanless operation or quiet fans. Some PoE switches can be uncomfortably loud for a home closet. This is likely a trade-off with power capacity, so decide what's most important to you.
+*   nice-to-have: a good warranty. However, name-brand PoE switches are costly enough that it may be worth just rolling the dice.
+*   nice-to-have: IEE 802.1q VLAN tagging support.
 
 Note that IP cameras are notoriously insecure. You'll likely want the ability to isolate them from the rest of your network. There are a few ways you could do this:
 
