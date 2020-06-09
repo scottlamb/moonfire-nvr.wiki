@@ -12,7 +12,7 @@ Here's an example setup with prices as of 10 Jul 2019. It totals $810, includes 
 
 # Full example nicer setup
 
-This setup is a couple steps up in quality of every component.
+This setup is a couple steps up in quality of every component, for a total of $1,457 as of 8 Jun 2020.
 
 *   $350: [HPE ProLiant MicroServer Gen10 Plus](https://www.amazon.com/873830-S01-MicroServer-Dual-core-Installed-Controller/dp/B079MFYDSL/ref)
 *   $65: [WD Blue 500GB SATA SSD](https://www.amazon.com/Blue-NAND-500GB-SSD-WDS500G2B0A/dp/B073SBZ8YH)
