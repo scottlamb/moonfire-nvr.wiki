@@ -12,13 +12,25 @@ Here's an example setup with prices as of 10 Jul 2019. It totals $810, includes 
 
 # Full example nicer setup
 
-This setup is a couple steps up in quality of every component, for a total of $1,457 as of 8 Jun 2020.
+This setup is a couple steps up in quality of every component, for a total of $1,467 as of 8 Jun 2020. Here are the components and some of their advantages over the budget setup.
 
-*   $350: [HPE ProLiant MicroServer Gen10 Plus](https://www.amazon.com/873830-S01-MicroServer-Dual-core-Installed-Controller/dp/B079MFYDSL/ref)
+*   $350: [HPE ProLiant MicroServer Gen10 Plus](https://www.amazon.com/873830-S01-MicroServer-Dual-core-Installed-Controller/dp/B079MFYDSL).
+    *   Dramatically more powerful, x86-64-based machine. This isn't necessary to run Moonfire NVR. However, it will be more pleasant for developing/compiling Moonfire NVR and be more versatile for other software.
+    *   Four 3.5" SATA bays so you can install a SSD and 3 HDDs without flaky USB-SATA bridge chipsets or external cables that can get pulled out.
+    *   Two NICs so you can plug one into your home's main network and one into a dedicated camera network.
+    *   Real-time clock.
 *   $65: [WD Blue 500GB SATA SSD](https://www.amazon.com/Blue-NAND-500GB-SSD-WDS500G2B0A/dp/B073SBZ8YH)
+    *   Much faster and higher-capacity than a SD card. 
+    *   Rated for many more write cycles.
 *   $208: [WD Purple 8TB Surveillance Hard Drive](https://www.amazon.com/Purple-4TB-Surveillance-Hard-Drive/dp/B07RRCQVN1/)
-*   $130: [Netgear GS324T 26-port Smart Managed PoE Switch](https://www.amazon.com/NETGEAR-26-Port-Gigabit-Ethernet-Managed/dp/B07P8BHZM9/)
+    *   Higher-capacity drive.
+*   $140: [NETGEAR 16-Port Gigabit Ethernet Smart Managed Plus PoE Switch (JGS516PE) - with 8 x PoE @ 85W, Desktop/Rackmount, and ProSAFE Limited Lifetime Protection](https://www.amazon.com/NETGEAR-16-Port-Gigabit-Ethernet-JGS516PE/dp/B00GG1ACX2)
+    *   Name brand item with better reputation and support.
+    *   May suffice as your home's only switch. It has 802.1q VLAN tagging to isolate cameras from other ports. It has gigabit speeds on every port. And it has more ports in total.
+    *   However, it has one disadvantage: it has lower power capacity than the budget switch. You can buy switches that are clearly better in every way but they can be expensive.
 *   4 X $176: [Loryta IPC-T5442TM-AS 3.6mm Fixed Lens 4MP Starlight+ WDR IR Eyeball AI Network Camera](https://www.amazon.com/Loryta-IPC-T5442TM-AS-Starlight-Eyeball-Network/dp/B07S47VXGY/)
+    *   Larger sensor that performs better in low light.
+    *   Higher-resolution.
 
 # NVR machine
 
@@ -78,7 +90,8 @@ Look for a switch with:
         * if you connect the switch only to your NVR, you'll also need a second network interface on the NVR to connect it to your LAN. 
         * if you connect the camera switch to your main home switch, check if your main home switch supports VLANs. Cameras tend to be very insecure; the ideal setup isolates them to a VLAN which can't access the Internet or other network devices in your home. An inexpensive [OpenWRT](https://openwrt.org/)-capable wireless router can fill this role.
         * if you connect the camera switch _only_ to the rest of your network, make sure you have a second free port on your main switch to plug in the NVR.
-        * prefer gigabit Ethernet—the total bandwidth of your cameras to the NVR will probably be under 100 Mbit/sec unless you have 16 or more cameras, but you may want faster transfer between the NVR and your LAN.
+        * prefer gigabit Ethernet—the total bandwidth of your cameras to the NVR will probably be under 100 Mbit/sec unless you have more than 8 cameras, but you may want faster transfer between the NVR and your LAN.
+   * sufficient per-port and total power capacity. Some PTZ (pan, tilt, zoom) cameras may need more than the standard 15.4W.
    * fanless operation or quiet fans. Some PoE switches can be uncomfortably loud for a home closet.
    * nice-to-have: a good warranty. However, name-brand PoE switches are costly enough that it may be worth just rolling the dice.
    * nice-to-have: IEE 802.1q VLAN tagging support.
