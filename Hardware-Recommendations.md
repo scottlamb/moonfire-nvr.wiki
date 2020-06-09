@@ -1,6 +1,6 @@
 Note: Moonfire NVR will run on almost any hardware, under Linux, macOS, or likely any other POSIX-compatible system. It should support recording (if not on-camera motion detection) from any RTSP camera. And it currently has only one developer working very part-time toward its "minimum viable product" (see [open issues](https://github.com/scottlamb/moonfire-nvr/issues?q=is%3Aopen+is%3Aissue+milestone%3A1.0)), so it's not yet recommended as your first (or even only) NVR. Those are all good reasons to try it on hardware you already own before spending money!
 
-# Full example setup
+# Full example budget setup
 
 Here's an example setup with prices as of 10 Jul 2019. It totals $810, includes 4 cameras, and has room for expansion. You'll also need: some determination, Ethernet cables, a free port on your main home switch, and the effort to wire the cameras through your walls. You may also want: a fan and real-time clock for the Raspberry Pi.
 
@@ -9,6 +9,16 @@ Here's an example setup with prices as of 10 Jul 2019. It totals $810, includes 
    * $30: [Inateck SATA Hard Drive Docking Station, USB 3.0 SSD Docking Station, Dual Bay, FD2005](https://www.amazon.com/Inateck-Docking-Station-Offline-Function/dp/B06XYL599P/)
    * $55: [YuanLey 8 Port PoE Switch, 2 UpLink Gigabit, PoE Plus 802.3af/at, 120W Built-in Power, Vlan Up to 250m, Metal Plug & Play Network Switch](https://www.amazon.com/YuanLey-Ethernet-Gigabit-1000Mbps-Unmanaged/dp/B07H8YN9C3)
    * 4 X $130: [EmpireTech IP Camera IPC-HDW2231R-ZS 2MP Starlight IR Eyeball Network Camera English Version](https://www.amazon.com/EmpireTech-IPC-HDW2231R-ZS-Starlight-Eyeball-Network/dp/B07DRC93S8)
+
+# Full example nicer setup
+
+This setup is a couple steps up in quality of every component.
+
+*   $350: [HPE ProLiant MicroServer Gen10 Plus](https://www.amazon.com/873830-S01-MicroServer-Dual-core-Installed-Controller/dp/B079MFYDSL/ref)
+*   $65: [WD Blue 500GB SATA SSD](https://www.amazon.com/Blue-NAND-500GB-SSD-WDS500G2B0A/dp/B073SBZ8YH)
+*   $208: [WD Purple 8TB Surveillance Hard Drive](https://www.amazon.com/Purple-4TB-Surveillance-Hard-Drive/dp/B07RRCQVN1/)
+*   $130: [Netgear GS324T 26-port Smart Managed PoE Switch](https://www.amazon.com/NETGEAR-26-Port-Gigabit-Ethernet-Managed/dp/B07P8BHZM9/)
+*   4 X $176: [Loryta IPC-T5442TM-AS 3.6mm Fixed Lens 4MP Starlight+ WDR IR Eyeball AI Network Camera](https://www.amazon.com/Loryta-IPC-T5442TM-AS-Starlight-Eyeball-Network/dp/B07S47VXGY/)
 
 # NVR machine
 
