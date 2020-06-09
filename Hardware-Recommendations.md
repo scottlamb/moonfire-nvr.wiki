@@ -71,7 +71,7 @@ Doesn't matter:
 
 If connecting via USB, prefer USB3 over USB2.
 
-You might buy an internal hard drive and USB3 enclosure separately. If so, consider a [2-bay enclosure or docking station](https://www.amazon.com/Inateck-Docking-Station-Offline-Function/dp/B06XYL599P/). (Note: you may have to [disable UAS](https://unix.stackexchange.com/questions/239782/connection-problem-with-usb3-external-storage-on-linux-uas-driver-problem) when using the linked model.) This gives you the ability to add a second hard drive or put your database on a [SATA SSD](https://www.amazon.com/Crucial-BX500-240GB-2-5-Inch-Internal/dp/B07G3KRZBY) rather than the slower and less reliable SD-Card or eMMC common with ARM single-board computers.
+You might buy an internal hard drive and USB3 enclosure separately. If so, consider a [2-bay enclosure or docking station](https://www.amazon.com/Inateck-Docking-Station-Offline-Function/dp/B06XYL599P/). (Note: I recommend [disabling UAS](https://unix.stackexchange.com/questions/239782/connection-problem-with-usb3-external-storage-on-linux-uas-driver-problem) when using the linked model. I've had reliability problems that were fixed by doing this.) This gives you the ability to add a second hard drive or put your database on a [SATA SSD](https://www.amazon.com/Crucial-BX500-240GB-2-5-Inch-Internal/dp/B07G3KRZBY) rather than the slower and less reliable SD-Card or eMMC common with ARM single-board computers.
 
 # PoE switches and networking
 
