@@ -44,7 +44,7 @@ A few things to consider:
 
    * software support. x86-64 (Intel/AMD) machines are clearly the best (always well-supported by the mainline kernel). Among ARM vendors, Raspberry Pi and ODROID have good reputations.
    * RAM. Moonfire NVR can run on a 1 GiB machine. However, given that there there are no prebuilt binaries available yet, you will also need to compile it. 1 GiB may not be enough, or you may have to use [zram](https://en.wikipedia.org/wiki/Zram) or swap to stretch it. 2 GiB should work; 4 GiB is very comfortable.
-   * CPU speed. Again, Moonfire NVR is undemanding to run, but compiling it on the Raspberry Pi is noticeably slow. Intel processors are still the best.
+   * CPU speed. Again, Moonfire NVR is undemanding to run, but compiling it on the Raspberry Pi is noticeably slow. x86-64 processors are still the best.
    * USB3. On-NVR motion detection is still unimplemented (see [issue #30](https://github.com/scottlamb/moonfire-nvr/issues/30)) but likely will work best with a [Coral USB Accelerator](https://coral.withgoogle.com/products/accelerator/) or similar plugged into a USB port. You'll likely also connect the hard drive via USB. USB2 bandwidth would be tight, so look for systems with at least two USB3 ports.
    * Real-time clock with battery backup. It's best if your system can start up from power failure with no Internet connection and have an accurate time immediately.
    * Low power draw. You'll likely run your NVR 24x7, so larger used hardware that seems like a good bargain at first may not be so cheap in the long term.
