@@ -4,11 +4,13 @@ Note: Moonfire NVR will run on almost any hardware, under Linux, macOS, or likel
 
 Here's an example setup with prices as of 10 Jul 2019. It totals $810, includes 4 cameras, and has room for expansion. You'll also need: some determination, Ethernet cables, a free port on your main home switch, and the effort to wire the cameras through your walls. You may also want: a fan and real-time clock for the Raspberry Pi.
 
-   * $100: [Raspberry Pi 4 Starter Kit, 4 GB RAM, 32 GB flash](https://www.canakit.com/raspberry-pi-4-starter-kit.html)
-   * $105: [WD Purple 4TB Surveillance Hard Drive](https://www.amazon.com/Purple-4TB-Surveillance-Hard-Drive/dp/B071KVB4F8/)
-   * $30: [Inateck SATA Hard Drive Docking Station, USB 3.0 SSD Docking Station, Dual Bay, FD2005](https://www.amazon.com/Inateck-Docking-Station-Offline-Function/dp/B06XYL599P/)
-   * $55: [YuanLey 8 Port PoE Switch, 2 UpLink Gigabit, PoE Plus 802.3af/at, 120W Built-in Power, Vlan Up to 250m, Metal Plug & Play Network Switch](https://www.amazon.com/YuanLey-Ethernet-Gigabit-1000Mbps-Unmanaged/dp/B07H8YN9C3)
-   * 4 X $130: [EmpireTech IP Camera IPC-HDW2231R-ZS 2MP Starlight IR Eyeball Network Camera English Version](https://www.amazon.com/EmpireTech-IPC-HDW2231R-ZS-Starlight-Eyeball-Network/dp/B07DRC93S8)
+Note that even though at its core this runs on a $55 single-board computer, this setup is expected to perform well with Moonfire NVR today.
+
+*   $100: [Raspberry Pi 4 Starter Kit, 4 GB RAM, 32 GB flash](https://www.canakit.com/raspberry-pi-4-starter-kit.html)
+*   $105: [WD Purple 4TB Surveillance Hard Drive](https://www.amazon.com/Purple-4TB-Surveillance-Hard-Drive/dp/B071KVB4F8/)
+*   $30: [Inateck SATA Hard Drive Docking Station, USB 3.0 SSD Docking Station, Dual Bay, FD2005](https://www.amazon.com/Inateck-Docking-Station-Offline-Function/dp/B06XYL599P/)   
+*   $55: [YuanLey 8 Port PoE Switch, 2 UpLink Gigabit, PoE Plus 802.3af/at, 120W Built-in Power, Vlan Up to 250m, Metal Plug & Play Network Switch](https://www.amazon.com/YuanLey-Ethernet-Gigabit-1000Mbps-Unmanaged/dp/B07H8YN9C3)
+*   4 X $130: [Loryta IPC-T2231T-ZS 2MP Starlight WDR IR Eyeball Network Camera Motorized Vari-Focal 2.7mm–13.5mm Lens English Version](https://www.amazon.com/Loryta-IPC-T2231T-ZS-Starlight-Vari-Focal-2-7mm-13-5mm/dp/B08133RTKV)
 
 # Full example nicer setup
 
@@ -31,20 +33,22 @@ This setup is a couple steps up in quality of every component, for a total of $1
 *   4 X $176: [Loryta IPC-T5442TM-AS 3.6mm Fixed Lens 4MP Starlight+ WDR IR Eyeball AI Network Camera](https://www.amazon.com/Loryta-IPC-T5442TM-AS-Starlight-Eyeball-Network/dp/B07S47VXGY/)
     *   Larger sensor that performs better in low light.
     *   Higher-resolution.
+    *   One disadvantage: fixed focal length. Be careful to select an appropriate model (2.8mm, 3.6mm, or 6mm) for your camera placement. Alternatively, the older [Loryta IPC-HDW5231R-ZE IP Camera 2MP Starlight WDR IR Eyeball Starlight Network IP Camera English Version](https://www.amazon.com/EmpireTech-IPC-HDW5231R-ZE-Starlight-Eyeball-Network/dp/B07B7K1P28) is varifocal and has excellent low light performance. There's expected to be a new varifocal model available soon; see [this forum post](https://ipcamtalk.com/threads/ipc-hdw5442t-ze-new-cam-from-dahua.48151/#post-454168).
 
 # NVR machine
 
 Here are some machines which would work well:
 
-  1. [Raspberry Pi 4 Model B](https://www.raspberrypi.org/products/raspberry-pi-4-model-b/), 2 GiB or 4 GiB models. This is the cheapest hardware you're likely to find. You'll need a board, case, power supply, flash, USB enclosure, and hard drive. Consider buying and installing a [real-time clock module](https://thepihut.com/blogs/raspberry-pi-tutorials/17209332-adding-a-real-time-clock-to-your-raspberry-pi). [This blog entry](https://www.jeffgeerling.com/blog/2019/raspberry-pi-4-needs-fan-heres-why-and-how-you-can-add-one) suggests you'll also want a fan.
-  2. [ODROID-N2](https://www.hardkernel.com/shop/odroid-n2-with-4gbyte-ram/). This machine is noticeably faster than the Raspberry Pi 4 and comes with a real-time clock and adequate cooling. You'll also need the power supply, case, RTC backup battery, and flash (eMMC or perhaps a SATA SSD alongside your hard drive in a 2-bay USB SATA enclosure).
-  3. a used [Intel NUC](https://www.ebay.com/b/Intel-NUC-PC-Desktops-All-In-One-Computers/179/bn_55175764). New Intel NUCs are considerably more expensive than new ARM single-board computers. But you can likely find a used older model for $200–$300 with RAM, SSD, case, and power supply included that will be considerably faster than brand-new ARM SBCs.
+1.   [Raspberry Pi 4 Model B](https://www.raspberrypi.org/products/raspberry-pi-4-model-b/), 2 GiB or 4 GiB models. This is the cheapest hardware you're likely to find. You'll need a board, case, power supply, flash, USB enclosure, and hard drive. Consider buying and installing a [real-time clock module](https://thepihut.com/blogs/raspberry-pi-tutorials/17209332-adding-a-real-time-clock-to-your-raspberry-pi). [This blog entry](https://www.jeffgeerling.com/blog/2019/raspberry-pi-4-needs-fan-heres-why-and-how-you-can-add-one) suggests you'll also want a fan.
+2.   [ODROID-N2](https://www.hardkernel.com/shop/odroid-n2-with-4gbyte-ram/). This machine is noticeably faster than the Raspberry Pi 4 and comes with a real-time clock and adequate cooling. You'll also need the power supply, case, RTC backup battery, and flash (eMMC or perhaps a SATA SSD alongside your hard drive in a 2-bay USB SATA enclosure).
+3.   a used [Intel NUC](https://www.ebay.com/b/Intel-NUC-PC-Desktops-All-In-One-Computers/179/bn_55175764). New Intel NUCs are considerably more expensive than new ARM single-board computers. But you can likely find a used older model for $200–$300 with RAM, SSD, case, and power supply included that will be considerably faster than brand-new ARM SBCs.
+4.   a [HPE MicroServer](https://buy.hpe.com/us/en/servers/proliant-microserver/proliant-microserver/proliant-microserver/hpe-proliant-microserver-gen10/p/1009955118), whether new/latest generation or not.
 
 A few things to consider:
 
    * software support. x86-64 (Intel/AMD) machines are clearly the best (always well-supported by the mainline kernel). Among ARM vendors, Raspberry Pi and ODROID have good reputations.
-   * RAM. Moonfire NVR can run on a 1 GiB machine. However, given that there there are no prebuilt binaries available yet, you will also need to compile it. 1 GiB may not be enough, or you may have to use [zram](https://en.wikipedia.org/wiki/Zram) or swap to stretch it. 2 GiB should work; 4 GiB is very comfortable.
-   * CPU speed. Again, Moonfire NVR is undemanding to run, but compiling it on the Raspberry Pi is noticeably slow. x86-64 processors are still the best.
+   * RAM. Moonfire NVR can run on a 1 GiB machine. However, given that there there are no prebuilt binaries available yet, you will also need to compile it. 1 GiB likely isn't enough but may work with [zram](https://en.wikipedia.org/wiki/Zram) to stretch it. 2 GiB should work today; 4 GiB is more comfortable and future-proof.
+   * CPU speed. Again, Moonfire NVR is undemanding to run, but compiling it on the Raspberry Pi is noticeably slow (20+ minutes). x86-64 processors are still the best.
    * USB3. On-NVR motion detection is still unimplemented (see [issue #30](https://github.com/scottlamb/moonfire-nvr/issues/30)) but likely will work best with a [Coral USB Accelerator](https://coral.withgoogle.com/products/accelerator/) or similar plugged into a USB port. You'll likely also connect the hard drive via USB. USB2 bandwidth would be tight, so look for systems with at least two USB3 ports.
    * Real-time clock with battery backup. It's best if your system can start up from power failure with no Internet connection and have an accurate time immediately.
    * Low power draw. You'll likely run your NVR 24x7, so larger used hardware that seems like a good bargain at first may not be so cheap in the long term.
@@ -57,7 +61,7 @@ Consider carefully:
   * Pro: these drives are cheap.
   * Con: you have to be careful to ensure they can keep up with your workload. As a rule of thumb, they can probably handle the main and sub streams of 2 cameras; more may cause problems. Look at the specification sheet's "rated workload" (in terabytes per year), divide by 4 to approximate Mbps, and compare to what you're recording. Eg 55 TB/year is about 14 Mbps, or two cameras with their main streams capped to 6 Mbps and their sub streams capped to 1 Mbps.
   * Drives may not advertise if they use SMR or not, so try online searches for the model number and SMR. For example, the [Seagate ST4000DM004](https://www.seagate.com/www-content/product-content/barracuda-fam/barracuda-new/en-us/docs/100805918d.pdf) is not advertised as SMR, but [a Google search for "ST400DM004 SMR"](https://www.google.com/search?q=ST4000DM004+SMR) reveals several threads in which folks conclude from its observed performance, per-platter density, cache size, and rated workload that it is an SMR drive.
-  * After setting up Moonfire NVR with the drive, run `iostat -dx 10` and watch the `%util` column. If goes over 10%, you're pushing the drive's limits.
+  * After setting up Moonfire NVR with the drive, run `iostat -dx 10` and watch the `%util` column. If goes over 10%, you're pushing the drive's limits. These devices do not expose all their I/O to the operating system, so you need to leave plenty of slack for their hidden book-keeping operations.
 
 Look for:
 
