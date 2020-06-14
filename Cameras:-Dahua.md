@@ -9,7 +9,9 @@ RTSP paths:
 Security: as with many cheap cameras, this one is hopelessly insecure. Moonfire NVR's author has it installed on a separate LAN segment such that the NVR can initiate TCP connections to the camera, but the camera can not initiate connections to the NVR, LAN, or Internet. See also the [Dahua Camera Best Practices](https://ipcamtalk.com/wiki/ip-cam-talk-cliff-notes/#dahua-camera-best-practices) on ipcamtalk.com.
 
 Configuration:
-   * Web UI: partially functional in a modern web browser. For full support (including viewing the streams and configuring on-camera motion detection) you need an old web browser. Moonfire NVR's author uses a Windows 10 virtual machine with Internet Explorer and Dahua's ActiveX plugin.
+*   Web UI:
+    *   With recent firmware (see [this forum](https://ipcamtalk.com/forums/empiretech-andy.68/)), it works in a modern web browser.
+    *   The model's original firmware didn't. Moonfire NVR's author for a while used a Windows 10 virtual machine with Internet Explorer and Dahua's ActiveX plugin.
    * Desktop software: Dahua's SmartPSS software appears to mostly work on macOS and Windows.
    * ONVIF: works in limited testing. Likely doesn't support all features of the camera, such as toggling "Smart Codec" mode.
 
