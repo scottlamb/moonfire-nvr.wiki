@@ -4,7 +4,13 @@ Note: Moonfire NVR will run on almost any hardware, under Linux, macOS, or likel
 
 Here's an example setup with prices as of 10 Jul 2019. It totals $810, includes 4 cameras, and has room for expansion. You'll also need: some determination, Ethernet cables, a free port on your main home switch, and the effort to wire the cameras through your walls. You may also want: a fan and real-time clock for the Raspberry Pi.
 
-Note that even though at its core this runs on a $55 single-board computer, this setup is expected to perform well with Moonfire NVR today.
+Even though at its core this runs on a $55 single-board computer, this setup is expected to perform well with Moonfire NVR today. Some caveats apply:
+
+*   Future video analytics support may be limited by the Raspberry Pi's performance, even with a USB neural network accelerator added on. For example, with the Coral USB Acceleration, some work still happens on the host CPU.
+*   [`https`](https://github.com/scottlamb/moonfire-nvr/blob/master/guide/secure.md) performance may be limited by the Raspberry Pi 4's [lack](https://www.raspberrypi.org/forums/viewtopic.php?t=243410) of cryptographic acceleration.
+*   Local compilation will be very slow, and there's no precompiled binaries yet.
+
+Parts list:
 
 *   $100: [Raspberry Pi 4 Starter Kit, 4 GB RAM, 32 GB flash](https://www.canakit.com/raspberry-pi-4-starter-kit.html)
 *   $105: [WD Purple 4TB Surveillance Hard Drive](https://www.amazon.com/Purple-4TB-Surveillance-Hard-Drive/dp/B071KVB4F8/)
@@ -14,14 +20,23 @@ Note that even though at its core this runs on a $55 single-board computer, this
 
 # Full example nicer setup
 
-This setup is a couple steps up in quality of every component, for a total of $1,467 as of 8 Jun 2020. Here are the components and some of their advantages over the budget setup.
+This setup is a couple steps up in quality of every component, for a total of $1,379 as of 8 Jun 2020, plus shipping. Here are the components and some of their advantages over the budget setup.
 
-*   $350: [HPE ProLiant MicroServer Gen10 Plus](https://www.amazon.com/873830-S01-MicroServer-Dual-core-Installed-Controller/dp/B079MFYDSL).
-    *   Dramatically more powerful, x86-64-based machine. This isn't necessary to run Moonfire NVR. However, it will be more pleasant for developing/compiling Moonfire NVR and be more versatile for other software.
-    *   Four 3.5" SATA bays so you can install a SSD and 3 HDDs without flaky USB-SATA bridge chipsets or external cables that can get pulled out.
+*   $119: [ODROID-H2+](https://www.hardkernel.com/shop/odroid-h2plus/).
+    *   Dramatically more powerful, x86-64-based machine. This isn't necessary to run Moonfire NVR today. However, it will be more pleasant for developing/compiling Moonfire NVR; be more likely to support encryption, video analytics, and other future features well; and be more versatile for other software.
     *   Two NICs so you can plug one into your home's main network and one into a dedicated camera network.
     *   Real-time clock.
-*   $65: [WD Blue 500GB SATA SSD](https://www.amazon.com/Blue-NAND-500GB-SSD-WDS500G2B0A/dp/B073SBZ8YH)
+    *   Onboard SATA so you can install HDDs without flaky USB-SATA bridge chipsets or external cables that can get pulled out.
+    *   Support for faster M.2 NVMe SSDs. (Or eMMC to free the M.2 slot for a neural network accelerator.)
+*   $20: [ODROID-H2 Case Type 1](https://www.hardkernel.com/shop/odroid-h2-case-1/)
+    *   Room for two 3.5" HDDs.
+*   2 X $3: [SATA Data and Power Cable](https://www.hardkernel.com/shop/sata-data-and-power-cable/)
+    *   Necessary to plug in the HDDs. This is a custom cable for the ODROID-H2+. They're cheap to buy now, and expensive to ship by themselves later, so buy two even if you're only buying one HDD now.
+*   $19: [90W power adapter](https://www.amazon.com/NOYITO-Adapter-100-240V-Transformer-Interface/dp/B07JYMCMZF/)
+    *   Should be powerful enough to support two 3.5" HDDs. The stock power adapter for this board may not be, as discussed [here](https://forum.odroid.com/viewtopic.php?p=298078#p298078).
+    *   Note I haven't actually verified this plug works well with the ODROID-H2+. Please update the wiki if you try it!
+*   $33: [8GiB DDR4-2400 memory kit](https://www.amazon.com/Crucial-PC4-19200-SODIMM-260-Pin-Memory/dp/B019FRD3SE/)
+*   $34: [256 GiB NVMe SSD](https://www.amazon.com/Silicon-Power-256GB-Gen3x4-SP256GBP34A60M28/dp/B07ZGK3K4V/)
     *   Much faster and higher-capacity than a SD card. 
     *   Rated for many more write cycles.
 *   $208: [WD Purple 8TB Surveillance Hard Drive](https://www.amazon.com/Purple-4TB-Surveillance-Hard-Drive/dp/B07RRCQVN1/)
@@ -30,10 +45,10 @@ This setup is a couple steps up in quality of every component, for a total of $1
     *   Name brand item with better reputation and support.
     *   May suffice as your home's only switch. It has 802.1q VLAN tagging to isolate cameras from other ports. It has gigabit speeds on every port. And it has more ports in total.
     *   However, it has one disadvantage: it has lower power capacity than the budget switch. You can buy switches that are clearly better in every way but they can be expensive.
-*   4 X $176: [Loryta IPC-T5442TM-AS 3.6mm Fixed Lens 4MP Starlight+ WDR IR Eyeball AI Network Camera](https://www.amazon.com/Loryta-IPC-T5442TM-AS-Starlight-Eyeball-Network/dp/B07S47VXGY/)
+*   4 X $200: [EmpireTech IPC-T5442T-ZE White 4MP IR Vari-Focal Eyeball Starlight Network Camera English Version](https://www.amazon.com/EmpireTech-IPC-T5442T-ZE-Vari-Focal-Eyeball-Starlight/dp/B08C77TNY9)
     *   Larger sensor that performs better in low light.
-    *   Higher-resolution.
-    *   One disadvantage: fixed focal length. Be careful to select an appropriate model (2.8mm, 3.6mm, or 6mm) for your camera placement. Alternatively, the older [Loryta IPC-HDW5231R-ZE IP Camera 2MP Starlight WDR IR Eyeball Starlight Network IP Camera English Version](https://www.amazon.com/EmpireTech-IPC-HDW5231R-ZE-Starlight-Eyeball-Network/dp/B07B7K1P28) is varifocal and has excellent low light performance. There's expected to be a new varifocal model available soon; see [this forum post](https://ipcamtalk.com/threads/ipc-hdw5442t-ze-new-cam-from-dahua.48151/#post-454168).
+    *   Higher resolution.
+    *   Some newer features like [SVC](https://en.wikipedia.org/wiki/Scalable_Video_Coding) that Moonfire NVR may take advantage of some day.
 
 # NVR machine
 
