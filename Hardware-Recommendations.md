@@ -6,7 +6,7 @@ Here's an example setup with prices as of 10 Jul 2019. It totals $810, includes 
 
 Even though at its core this runs on a $55 single-board computer, this setup is expected to perform well with Moonfire NVR today. Some caveats apply:
 
-*   Future video analytics support may be limited by the Raspberry Pi's performance, even with a USB neural network accelerator added on. For example, with the Coral USB Acceleration, some work still happens on the host CPU.
+*   Future video analytics support may be limited by the Raspberry Pi's performance, even with a USB neural network accelerator added on. For example, with the Coral USB Accelerator, some work still happens on the host CPU while holding the accelerator's lock, so single-thread performance may limit inference frame rates somewhat.
 *   [`https`](https://github.com/scottlamb/moonfire-nvr/blob/master/guide/secure.md) performance may be limited by the Raspberry Pi 4's [lack](https://www.raspberrypi.org/forums/viewtopic.php?t=243410) of cryptographic acceleration.
 *   Local compilation will be very slow, and there's no precompiled binaries yet.
 
