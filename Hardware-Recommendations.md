@@ -73,21 +73,23 @@ A few things to consider:
 
 Consider carefully:
 
-* [SMR (shingled magnetic recording)](https://en.wikipedia.org/wiki/Shingled_magnetic_recording)
+* [drive-managed SMR (shingled magnetic recording)](https://en.wikipedia.org/wiki/Shingled_magnetic_recording)
   * Pro: these drives are cheap.
   * Con: you have to be careful to ensure they can keep up with your workload. As a rule of thumb, they can probably handle the main and sub streams of 2 cameras; more may cause problems. Look at the specification sheet's "rated workload" (in terabytes per year), divide by 4 to approximate Mbps, and compare to what you're recording. Eg 55 TB/year is about 14 Mbps, or two cameras with their main streams capped to 6 Mbps and their sub streams capped to 1 Mbps.
   * Drives may not advertise if they use SMR or not, so try online searches for the model number and SMR. For example, the [Seagate ST4000DM004](https://www.seagate.com/www-content/product-content/barracuda-fam/barracuda-new/en-us/docs/100805918d.pdf) is not advertised as SMR, but [a Google search for "ST400DM004 SMR"](https://www.google.com/search?q=ST4000DM004+SMR) reveals several threads in which folks conclude from its observed performance, per-platter density, cache size, and rated workload that it is an SMR drive.
   * After setting up Moonfire NVR with the drive, run `iostat -dx 10` and watch the `%util` column. If goes over 10%, you're pushing the drive's limits. These devices do not expose all their I/O to the operating system, so you need to leave plenty of slack for their hidden book-keeping operations.
+   * "Host-managed SMR" drives aren't supported by Moonfire NVR today. These don't appear to be commonly sold to end users; you may not find one outside of a [Dropbox datacenter](https://blog.westerndigital.com/host-managed-smr-dropbox/).
+*  refurbished drives. You may consider your surveillance data less precious than other files. If so, there are some bargains to be found on [newegg](https://www.newegg.com/p/pl?N=4016%20100167523&isdeptsrh=1), [goharddrive](https://www.goharddrive.com/SATA-Serial-SATA-Serial-ATA-Hard-Drive-SATA-300-SATAII-s/20.htm), and other sites.
 
 Look for:
 
    * surveillance-rated drives such as the [WD Purple series](https://www.wd.com/products/internal-storage/wd-purple-surveillance-hard-drive.html) or [Seagate Skyhawk Surveillance series](https://www.seagate.com/internal-hard-drives/hdd/skyhawk/). They're not strictly necessary, but they may last longer for Moonfire NVR's workload, and they don't use SMR.
    * large capacity.
-   * long warranties.
+   * long warranties, unless you're willing to give this up for bargain refurbished drives.
 
 Doesn't matter:
 
-   * rotational speed. You don't need more expensive 7200-rpm drives; 5400 rpm is fine.
+   * rotational speed. You don't need more expensive 7200-rpm drives. 5400 rpm is fine and will even save on power cost.
 
 If connecting via USB, prefer USB3 over USB2.
 
