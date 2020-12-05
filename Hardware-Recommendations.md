@@ -20,7 +20,7 @@ Parts list:
 
 # Full example nicer setup
 
-This setup is a couple steps up in quality of every component, for a total of $1,379 as of 8 Jun 2020, plus shipping. Here are the components and some of their advantages over the budget setup.
+This setup is a couple steps up in quality of every component, for a total of $1,379 as of 4 Dec 2020, plus shipping. Here are the components and some of their advantages over the budget setup.
 
 *   $119: [ODROID-H2+](https://www.hardkernel.com/shop/odroid-h2plus/).
     *   Dramatically more powerful, x86-64-based machine. This isn't necessary to run Moonfire NVR today. However, it will be more pleasant for developing/compiling Moonfire NVR; be more likely to support encryption, video analytics, and other future features well; and be more versatile for other software.
