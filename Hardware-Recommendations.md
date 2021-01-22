@@ -2,17 +2,17 @@ Note: Moonfire NVR will run on almost any hardware, under Linux, macOS, or likel
 
 # Full example budget setup
 
-Here's an example setup with prices as of 10 Jul 2019. It totals $810, includes 4 cameras, and has room for expansion. You'll also need: some determination, Ethernet cables, a free port on your main home switch, and the effort to wire the cameras through your walls. You may also want: a fan and real-time clock for the Raspberry Pi.
+Here's an example setup with prices as of 10 Jul 2019. It totals $790, includes 4 cameras, and has room for expansion. You'll also need: some determination, Ethernet cables, a free port on your main home switch, and the effort to wire the cameras through your walls. You may also want: a fan and real-time clock for the Raspberry Pi.
 
-Even though at its core this runs on a $55 single-board computer, this setup is expected to perform well with Moonfire NVR today. Some caveats apply:
+Even though at its core this runs on a $35 single-board computer, this setup is expected to perform well with Moonfire NVR today. Some caveats apply:
 
 *   Future on-NVR video analytics support may be limited by the Raspberry Pi's performance, even with a USB neural network accelerator added on. For example, with the Coral USB Accelerator, some work still happens on the host CPU while holding the accelerator's lock, so single-thread performance may limit inference frame rates somewhat.
 *   [`https`](https://github.com/scottlamb/moonfire-nvr/blob/master/guide/secure.md) performance may be limited by the Raspberry Pi 4's [lack](https://www.raspberrypi.org/forums/viewtopic.php?t=243410) of cryptographic acceleration.
-*   Local compilation will be very slow, and there's no precompiled binaries yet.
+*   This setup isn't recommended for developing the server because compilation will be very slow or simply run out of RAM. Use the pre-built Docker images or cross-compile on another machine instead.
 
 Parts list:
 
-*   $100: [Raspberry Pi 4 Starter Kit, 4 GB RAM, 32 GB flash](https://www.canakit.com/raspberry-pi-4-starter-kit.html)
+*   $80: [Raspberry Pi 4 Starter Kit, 2 GB RAM, 32 GB flash](https://www.canakit.com/raspberry-pi-4-starter-kit.html)
 *   $105: [WD Purple 4TB Surveillance Hard Drive](https://www.amazon.com/Purple-4TB-Surveillance-Hard-Drive/dp/B071KVB4F8/)
 *   $30: [Inateck SATA Hard Drive Docking Station, USB 3.0 SSD Docking Station, Dual Bay, FD2005](https://www.amazon.com/Inateck-Docking-Station-Offline-Function/dp/B06XYL599P/)   
 *   $55: [YuanLey 8 Port PoE Switch, 2 UpLink Gigabit, PoE Plus 802.3af/at, 120W Built-in Power, Vlan Up to 250m, Metal Plug & Play Network Switch](https://www.amazon.com/YuanLey-Ethernet-Gigabit-1000Mbps-Unmanaged/dp/B07H8YN9C3)
@@ -31,7 +31,7 @@ This setup is a couple steps up in quality of every component, for a total of $1
 *   $20: [ODROID-H2 Case Type 1](https://www.hardkernel.com/shop/odroid-h2-case-1/)
     *   Room for two 3.5" HDDs.
 *   2 X $3: [SATA Data and Power Cable](https://www.hardkernel.com/shop/sata-data-and-power-cable/)
-    *   Necessary to plug in the HDDs. This is a custom cable for the ODROID-H2+. They're cheap to buy now, and expensive to ship by themselves later, so buy two even if you're only buying one HDD now.
+    *   Necessary to plug in the HDDs. This is a custom cable for the ODROID-H2+. They're cheap to buy with everything else now and expensive to ship by themselves later, so buy two even if you only plan on using one HDD.
 *   $19: [90W power adapter](https://www.amazon.com/NOYITO-Adapter-100-240V-Transformer-Interface/dp/B07JYMCMZF/)
     *   Should be powerful enough to support two 3.5" HDDs. The stock power adapter for this board may not be, as discussed [here](https://forum.odroid.com/viewtopic.php?p=298078#p298078).
     *   Note I haven't actually verified this plug works well with the ODROID-H2+. Please update the wiki if you try it!
@@ -48,13 +48,14 @@ This setup is a couple steps up in quality of every component, for a total of $1
 *   4 X $200: [EmpireTech IPC-T5442T-ZE White 4MP IR Vari-Focal Eyeball Starlight Network Camera English Version](https://www.amazon.com/EmpireTech-IPC-T5442T-ZE-Vari-Focal-Eyeball-Starlight/dp/B08C77TNY9)
     *   Larger sensor that performs better in low light.
     *   Higher resolution.
+    *   ML-based on-camera analytics.
     *   Some newer features like [SVC](https://en.wikipedia.org/wiki/Scalable_Video_Coding) that Moonfire NVR may take advantage of some day.
 
 # NVR machine
 
 Here are some machines which would work well:
 
-1.   [Raspberry Pi 4 Model B](https://www.raspberrypi.org/products/raspberry-pi-4-model-b/), 2 GiB or 4 GiB models. This is the cheapest hardware you're likely to find. You'll need a board, case, power supply, flash, USB enclosure, and hard drive. Consider buying and installing a [real-time clock module](https://thepihut.com/blogs/raspberry-pi-tutorials/17209332-adding-a-real-time-clock-to-your-raspberry-pi). [This blog entry](https://www.jeffgeerling.com/blog/2019/raspberry-pi-4-needs-fan-heres-why-and-how-you-can-add-one) suggests you'll also want a fan.
+1.   [Raspberry Pi 4 Model B](https://www.raspberrypi.org/products/raspberry-pi-4-model-b/). The 2 GiB model will suffice. This is the cheapest hardware you're likely to find. You'll need a board, case with a heat sink, power supply, flash, USB enclosure, and hard drive. Consider buying and installing a [real-time clock module](https://thepihut.com/blogs/raspberry-pi-tutorials/17209332-adding-a-real-time-clock-to-your-raspberry-pi).
 2.   [ODROID-N2+](https://www.hardkernel.com/shop/odroid-n2-with-4gbyte-ram-2/). This machine is noticeably faster than the Raspberry Pi 4 and comes with a real-time clock and adequate cooling. You'll also need the power supply, case, RTC backup battery, and flash (eMMC or perhaps a SATA SSD alongside your hard drive in a 2-bay USB SATA enclosure).
 3.   ODROID-H2+, as in the "Full example nicer setup" above.
 4.   a used [Intel NUC](https://www.ebay.com/b/Intel-NUC-PC-Desktops-All-In-One-Computers/179/bn_55175764). New Intel NUCs are considerably more expensive than new ARM single-board computers. But you can likely find a used older model for $200–$300 with RAM, SSD, case, and power supply included that will be considerably faster than brand-new ARM SBCs.
@@ -63,9 +64,9 @@ Here are some machines which would work well:
 A few things to consider:
 
    * software support. x86-64 (Intel/AMD) machines are clearly the best (always well-supported by the mainline kernel). Among ARM vendors, Raspberry Pi and ODROID have good reputations.
-   * RAM. Moonfire NVR can run on a 1 GiB machine. However, given that there there are no prebuilt binaries available yet, you will also need to compile it. 1 GiB likely isn't enough but may work with [zram](https://en.wikipedia.org/wiki/Zram) to stretch it. 2 GiB should work today; 4 GiB is more comfortable and future-proof.
+   * RAM. Moonfire NVR can run on a 1 GiB machine. If you want to compile locally, 1 GiB likely isn't enough but may work with [zram](https://en.wikipedia.org/wiki/Zram) to stretch it. 2 GiB should work today; 4 GiB is more comfortable and future-proof.
    * CPU speed. Again, Moonfire NVR is undemanding to run, but compiling it on the Raspberry Pi is noticeably slow (20+ minutes). x86-64 processors are still the best.
-   * USB3. On-NVR motion detection is still unimplemented (see [issue #30](https://github.com/scottlamb/moonfire-nvr/issues/30)) but likely will work best with a [Coral USB Accelerator](https://coral.withgoogle.com/products/accelerator/) or similar plugged into a USB port. You'll likely also connect the hard drive via USB. USB2 bandwidth would be tight, so look for systems with at least two USB3 ports.
+   * USB3, SATA, and M.2 expansion options. On-NVR motion detection is still unimplemented (see [issue #30](https://github.com/scottlamb/moonfire-nvr/issues/30)) but likely will work best with a [Coral USB Accelerator](https://coral.withgoogle.com/products/accelerator/) or [Coral M.2 Accelerator](https://coral.ai/products/m2-accelerator-ae). You'll likely also connect the hard drive via USB, unless SATA is available. USB2 bandwidth would be tight, so look for systems with at least two USB3 ports.
    * Real-time clock with battery backup. It's best if your system can start up from power failure with no Internet connection and have an accurate time immediately.
    * Low power draw. You'll likely run your NVR 24x7, so larger used hardware that seems like a good bargain at first may not be so cheap in the long term.
 
