@@ -66,9 +66,10 @@ A few things to consider:
    * software support. x86-64 (Intel/AMD) machines are clearly the best (always well-supported by the mainline kernel). Among ARM vendors, Raspberry Pi and ODROID have good reputations.
    * RAM. Moonfire NVR can run on a 1 GiB machine. If you want to compile locally, 1 GiB likely isn't enough but may work with [zram](https://en.wikipedia.org/wiki/Zram) to stretch it. 2 GiB should work today; 4 GiB is more comfortable and future-proof.
    * CPU speed. Again, Moonfire NVR is undemanding to run, but compiling it on the Raspberry Pi is noticeably slow (20+ minutes). x86-64 processors are still the best.
-   * USB3, SATA, and M.2 expansion options. On-NVR motion detection is still unimplemented (see [issue #30](https://github.com/scottlamb/moonfire-nvr/issues/30)) but likely will work best with a [Coral USB Accelerator](https://coral.withgoogle.com/products/accelerator/) or [Coral M.2 Accelerator](https://coral.ai/products/m2-accelerator-ae). You'll likely also connect the hard drive via USB, unless SATA is available. USB2 bandwidth would be tight, so look for systems with at least two USB3 ports.
+   * USB3, SATA, and M.2 expansion options. On-NVR motion detection is still unimplemented (see [issue #30](https://github.com/scottlamb/moonfire-nvr/issues/30)) but likely will work best with a [Coral USB Accelerator](https://coral.withgoogle.com/products/accelerator/) or [Coral M.2 Accelerator](https://coral.ai/products/m2-accelerator-ae). You'll likely also connect the hard drive via USB, unless SATA is available. USB2 bandwidth would be tight, so look for systems with at least two USB3 ports. And USB-to-SATA adapters can be flaky, so on-board SATA is best.
    * Real-time clock with battery backup. It's best if your system can start up from power failure with no Internet connection and have an accurate time immediately.
    * Low power draw. You'll likely run your NVR 24x7, so larger used hardware that seems like a good bargain at first may not be so cheap in the long term.
+   * Two NICs, if possible. See also more discussion at "PoE switches and networking".
 
 # Hard drives
 
