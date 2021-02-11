@@ -15,7 +15,7 @@ Parts list:
 *   $63: [Raspberry Pi 4 Basic Starter Kit, 2 GB RAM](https://www.amazon.com/CanaKit-Raspberry-2GB-Basic-Starter/dp/B07VXBMWQK)
 *   $93: [WD Purple 4TB Surveillance Hard Drive](https://www.amazon.com/Purple-4TB-Surveillance-Hard-Drive/dp/B071KVB4F8/)
 *   $23: [Kingston 120GB A400 SATA 3 2.5" Internal SSD SA400S37/120G - HDD Replacement for Increase Performance](https://www.amazon.com/Kingston-240GB-Solid-SA400S37-240G/dp/B01N6JQS8C)
-*   $30: [Inateck SATA Hard Drive Docking Station, USB 3.0 SSD Docking Station, Dual Bay, FD2005](https://www.amazon.com/Inateck-Docking-Station-Offline-Function/dp/B06XYL599P/)   
+*   $30: [Inateck SATA Hard Drive Docking Station, USB 3.0 SSD Docking Station, Dual Bay, FD2005](https://www.amazon.com/Inateck-Docking-Station-Offline-Function/dp/B06XYL599P/). Note: [disable UAS](https://unix.stackexchange.com/questions/239782/connection-problem-with-usb3-external-storage-on-linux-uas-driver-problem) with this model to avoid reliability problems.
 *   $55: [YuanLey 8 Port PoE Switch, 2 UpLink Gigabit, PoE Plus 802.3af/at, 120W Built-in Power, Vlan Up to 250m, Metal Plug & Play Network Switch](https://www.amazon.com/YuanLey-Ethernet-Gigabit-1000Mbps-Unmanaged/dp/B07H8YN9C3)
 *   4 X $130: [Loryta IPC-T2231T-ZS 2MP Starlight WDR IR Eyeball Network Camera Motorized Vari-Focal 2.7mm–13.5mm Lens English Version](https://www.amazon.com/Loryta-IPC-T2231T-ZS-Starlight-Vari-Focal-2-7mm-13-5mm/dp/B08133RTKV)
 
