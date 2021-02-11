@@ -2,7 +2,7 @@ Note: Moonfire NVR will run on almost any hardware, under Linux, macOS, or likel
 
 # Full example budget setup
 
-Here's an example setup with prices as of 11 Feb 2021. It totals $784, includes 4 cameras, and has room for expansion. You'll also need: some determination, Ethernet cables, a free port on your main home switch, and the effort to wire the cameras through your walls. You may also want: a fan and real-time clock for the Raspberry Pi.
+Here's an example setup with prices as of 11 Feb 2021. It totals $784, includes 4 cameras, and has room for expansion. You'll also need: some determination, Ethernet cables, a free port on your main home switch, and the effort to wire the cameras through your walls. You may also want: a real-time clock add-on and a USB Ethernet adapter (see discussion at "PoE switches and networking").
 
 Even though at its core this runs on a $35 single-board computer, this setup is expected to perform well with Moonfire NVR today. Some caveats apply:
 
