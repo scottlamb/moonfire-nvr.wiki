@@ -63,7 +63,7 @@ Here are some machines which would work well:
 
 A few things to consider:
 
-   * software support. x86-64 (Intel/AMD) machines are clearly the best (always well-supported by the mainline kernel). Among ARM vendors, Raspberry Pi and ODROID have good reputations.
+   * software support. x86-64 (Intel/AMD) machines are clearly the best (always well-supported by the mainline kernel). Among ARM vendors, Raspberry Pi, PINE64, and ODROID have good reputations.
    * RAM. Moonfire NVR can run on a 1 GiB machine. If you want to compile locally, 1 GiB likely isn't enough but may work with [zram](https://en.wikipedia.org/wiki/Zram) to stretch it. 2 GiB should work today; 4 GiB is more comfortable and future-proof.
    * CPU speed. Again, Moonfire NVR is undemanding to run, but faster processors will be more versatile as new features are added and better support compiling locally. x86-64 processors are still the best.
    * flash storage which supports many write cycles. microSD cards have a reputation for wearing out. Prefer M.2 NVMe SSDs, M.2/2.5" SATA SSDs, eMMC, or "high-endurance" microSD cards, in that order. As for endurance microsD cards, [tomshardware: Best MicroSD Cards for Raspberry Pi](https://www.tomshardware.com/best-picks/raspberry-pi-microsd-cards) mentions the Samsung Pro Endurance line.
