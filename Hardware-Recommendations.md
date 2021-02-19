@@ -113,7 +113,7 @@ Look for a switch with:
     *   You don't need gigabit Ethernet for the cameras; "fast Ethernet" (100 Mbit/sec) is plenty.
 *   one or two free ports to connect to the NVR and/or to the rest of your LAN.
     * be careful: many switches have uplink ports that are 1000baseX (for fiber optic cabling) or SFP (which requires an adapter) rather than 1000baseT (for more familiar cat6 cables and RJ-45 connectors). You'll need matching hardware to use them. Additionally, sometimes there's a pair of ports of different types where only one can be used at a time.
-    * prefer gigabit Ethernet—the total bandwidth of your cameras to the NVR will probably be under 100 Mbit/sec unless you have more than 8 cameras, but you may want faster transfer between the NVR and your LAN.
+    * prefer gigabit Ethernet. The total bandwidth of your cameras to the NVR might exceed 100 Mbit/sec, particularly if you have more than one client talking to cameras (redundant NVR setups or direct streaming from a computer) or more than eight cameras. You may also want faster transfer between the NVR and your LAN.
 *   sufficient per-port and total power capacity. Some PTZ (pan, tilt, zoom) cameras may need more than the standard 15.4W.
 *   fanless operation or quiet fans. Some PoE switches can be uncomfortably loud for a home closet. This is likely a trade-off with power capacity, so decide what's most important to you.
 *   nice-to-have: a good warranty. However, name-brand PoE switches are costly enough that it may be worth just rolling the dice.
