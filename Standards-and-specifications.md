@@ -8,7 +8,9 @@ Moonfire NVR implements or uses various standards. They can be hard to track dow
 
 Moonfire NVR mostly avoids knowing too much about video codecs. It doesn't encode video. Decoding uses ffmpeg's libavcodec and is only necessary for (in-development) on-NVR video analytics. However, it needs some understanding of these standards to properly place the encoded video frames into the container format and to describe features of the video such as its dimensions.
 
-*   H.264: ISO/IEC 14496-10:2014 is available as a [zip file](https://standards.iso.org/ittf/PubliclyAvailableStandards/c066069_ISO_IEC_14496-10_2014.zip) on ISO's [publicly available standards page](https://standards.iso.org/ittf/PubliclyAvailableStandards/index.html) page. Parts of this help understand [server/src/h264.rs](https://github.com/scottlamb/moonfire-nvr/blob/master/server/src/h264.rs).
+*   H.264
+    *   ISO/IEC 14496-10:2014 is available as a [zip file](https://standards.iso.org/ittf/PubliclyAvailableStandards/c066069_ISO_IEC_14496-10_2014.zip) on ISO's [publicly available standards page](https://standards.iso.org/ittf/PubliclyAvailableStandards/index.html) page. Parts of this help understand [server/src/h264.rs](https://github.com/scottlamb/moonfire-nvr/blob/master/server/src/h264.rs).
+    *   ISO/IEC 14496-15 describes how H.264 is encoded into `.mp4` files. I can't find a free, legal copy of the published standard. However, [this working draft](https://www.itscj.ipsj.or.jp/sc29/open/29view/29n12786t.doc) is likely nearly identical to one. There's a summary of the most important parts and some other relevant links on [this blog post](http://neurocline.github.io/dev/2016/07/28/video-and-containers.html).
 *   H.265: free download from [T-REC-H.265](https://www.itu.int/rec/T-REC-H.265) on ITU's website. Not yet implemented; see [#33](https://github.com/scottlamb/moonfire-nvr/issues/33).
 
 # Audio codecs
