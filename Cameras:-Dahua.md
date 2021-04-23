@@ -1,3 +1,5 @@
+**Note:** Moonfire NVR's author discourages buying Dahua cameras for ethical reasons. He believes that Dahua is [writing custom software](https://ipvm.com/reports/dahua-uyghur-warning) to support the [Uyghur genocide](https://en.wikipedia.org/wiki/Uyghur_genocide). Keep using any Dahua cameras you already own, but please don't buy more!
+
 # Dahua IPC-HDW5231R-Z
 
 This has been a popular model on the ipcamtalk.com forums since late 2016 (see [thread](https://ipcamtalk.com/threads/dahua-starlight-varifocal-turret-ipc-hdw5231r-z.14683/)), though as of 2019 there are some newer cameras to consider.
