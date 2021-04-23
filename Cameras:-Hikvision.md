@@ -1,3 +1,5 @@
+**Note:** Moonfire NVR's author discourages buying Hikvision cameras for ethical reasons. He believes that Hikvision is [writing custom software](https://ipvm.com/reports/hikvision-uyghur) to support the [Uyghur genocide](https://en.wikipedia.org/wiki/Uyghur_genocide). Keep using any Hikvision cameras you already own, but please don't buy more!
+
 # Hikvision DS-2CD2032
 
 This model was released in 2013; it's long since been surpassed in video quality. However, if you own one, it does work with Moonfire NVR.
