@@ -1,5 +1,3 @@
-# Configuring cameras
-
 Moonfire NVR doesn't (yet) have any camera autoconfiguration. You need to tell it the RTSP URLs for the main and sub streams during [installation](https://github.com/scottlamb/moonfire-nvr/blob/master/guide/install.md#completing-configuration-through-the-ui).
 
 If you don't know your camera's URLs,
