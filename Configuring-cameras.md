@@ -64,6 +64,26 @@ rtsp://192.168.5.112:554/cam/realmonitor?channel=1&subtype=1&unicast=true&proto=
 rtsp://192.168.5.112:554/cam/realmonitor?channel=1&subtype=2&unicast=true&proto=Onvif
 ```
 
+Note: if you see an error like the following:
+
+```
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "/usr/local/lib/python3.8/dist-packages/onvif/client.py", line 216, in __init__
+    self.update_xaddrs()
+  File "/usr/local/lib/python3.8/dist-packages/onvif/client.py", line 223, in update_xaddrs
+    self.devicemgmt  = self.create_devicemgmt_service()
+  File "/usr/local/lib/python3.8/dist-packages/onvif/client.py", line 333, in create_devicemgmt_service
+    return self.create_onvif_service('devicemgmt', from_template)
+  File "/usr/local/lib/python3.8/dist-packages/onvif/client.py", line 312, in create_onvif_service
+    xaddr, wsdl_file, binding_name = self.get_definition(name, portType)
+  File "/usr/local/lib/python3.8/dist-packages/onvif/client.py", line 292, in get_definition
+    raise ONVIFError('No such file: %s' % wsdlpath)
+onvif.exceptions.ONVIFError: Unknown error: No such file: /usr/local/lib/python3.8/dist-packages/wsdl/devicemgmt.wsdl
+```
+
+try installing from source rather than `pip install onvif_zeep`. See [python-onvif-zeep#13](https://github.com/FalkTannhaeuser/python-onvif-zeep/issues/13#issuecomment-827798649).
+
 ## lumeohq/onvif-rs
 
 The [`lumeohq/onvif-rs`](https://github.com/lumeohq/onvif-rs) project also supports discovering URLs.
