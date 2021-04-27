@@ -20,7 +20,7 @@ from onvif import ONVIFCamera
 
 def PrintCam(ip, port, username, password):
     print(f'camera {ip}:{port}')
-    c = ONVIFCamera(ip, port, username, password, '/Users/slamb/git/python-onvif-zeep/wsdl/')
+    c = ONVIFCamera(ip, port, username, password)
 
     c.create_devicemgmt_service()
     print(c.devicemgmt.GetDeviceInformation())
