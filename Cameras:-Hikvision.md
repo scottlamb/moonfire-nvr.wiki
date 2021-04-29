@@ -23,7 +23,10 @@ Configuration:
    * Desktop software: [Hikvision's iVMS-4200 software](https://www.hikvision.com/en/Support/Downloads/Client-Software) appears to mostly work on macOS and Windows.
    * ONVIF: works in limited testing. Likely doesn't support all features of the camera.
 
-Reliability: these cameras occasionally error out and reconnect after a few seconds. Sometimes this happens zero or one time a day; sometimes a dozen or more, perhaps depending on heat. A typical error looks like: `pts not monotonically increasing; got 680983216 then 680977948`.
+Reliability and bugs:
+
+*   these cameras occasionally error out and reconnect after a few seconds. Sometimes this happens zero or one time a day; sometimes a dozen or more, perhaps depending on heat. A typical error looks like: `pts not monotonically increasing; got 680983216 then 680977948`.
+*   after a `DIGEST` authentication failure over either HTTP or RTSP, the camera will reject all authentication attempts until it's rebooted.
 
 On-camera motion detection: In progress (see [issue #29](https://github.com/scottlamb/moonfire-nvr/issues/29)). There are various APIs for this:
 
