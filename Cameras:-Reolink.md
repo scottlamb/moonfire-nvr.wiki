@@ -1,4 +1,4 @@
-Reolink is a budget NVR brand that is [not well-loved](https://ipcamtalk.com/threads/why-the-hate-for-reolink.44172/#post-406389) on the ipcamtalk.com forums.
+Reolink is a budget camera brand that is [not well-loved](https://ipcamtalk.com/threads/why-the-hate-for-reolink.44172/#post-406389) on the ipcamtalk.com forums.
 
 # Reolink RLC-410, hardware version IPC_3816M
 
