@@ -14,6 +14,7 @@ basic RTSP streaming support:
 
 *   serious bug: RTSP sessions sometimes receive unexpected RTP data streams, even prior to authentication, as described [here](https://github.com/scottlamb/moonfire-nvr/issues/114#issuecomment-829847828).
 *   common bug: RTP timestamps jump forward or backward when the clock is adjusted (periodically via SNTP). This violates [RFC 3550 section 5.1](https://tools.ietf.org/html/rfc3550#section-5.1), which says "The sampling instant MUST be derived from a clock that increments monotonically and linearly in time to allow synchronization and jitter calculations (see Section 6.4.1)". Currently Moonfire NVR drops the connection on backward time jumps.
+*   minor bug: the RTSP implementation sends the `ssrc` as an attribute in the `PLAY` response's `RTP-Info` header, where it should be an attribute of the `SETUP` response's `Transport` header.
 *   The sub stream is a very low resolution (640x352) which may be inadequate for good on-camera analytics.
 *   has a gap of several seconds between video frames when transitioning between day and night (IR) mode.
 *   sends RTCP Sender Reports but not the ONVIF RTP `0xABAC` timestamp extension.
