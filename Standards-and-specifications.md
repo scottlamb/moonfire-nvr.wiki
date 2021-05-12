@@ -2,7 +2,7 @@ Moonfire NVR implements or uses various standards. They can be hard to track dow
 
 # Multimedia container formats
 
-*   `.mp4`: ISO/IEC 14496-12:2015 is available as a [zip file](https://standards.iso.org/ittf/PubliclyAvailableStandards/c068960_ISO_IEC_14496-12_2015.zip), once linked from ISO's publicly available standards page ([archive.org copy](https://standards.iso.org/ittf/PubliclyAvailableStandards/)). [server/src/mp4.rs](https://github.com/scottlamb/moonfire-nvr/blob/master/server/src/mp4.rs) likely won't make any sense without at least skimming this standard.
+*   `.mp4`: ISO/IEC 14496-12:2015 is available as a [zip file](https://standards.iso.org/ittf/PubliclyAvailableStandards/c068960_ISO_IEC_14496-12_2015.zip) that was once linked from ISO's publicly available standards page. (See this [archive.org copy](https://standards.iso.org/ittf/PubliclyAvailableStandards/) of that page.) [server/src/mp4.rs](https://github.com/scottlamb/moonfire-nvr/blob/master/server/src/mp4.rs) likely won't make any sense without at least skimming this standard.
 
 # Video codecs
 
