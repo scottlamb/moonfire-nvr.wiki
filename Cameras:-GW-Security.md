@@ -6,7 +6,7 @@ Sold on Amazon [individually](https://www.amazon.com/Security-GW4089IP-Megapixel
 
 Other names: These cameras' [MAC addresses](https://en.wikipedia.org/wiki/MAC_address) start with `30:57:AC`, an [OUI](https://en.wikipedia.org/wiki/Organizationally_unique_identifier) registered to [IRLAB Ltd](http://www.irlab.net/pro.aspx?URL=152#section-3). That suggests they're a rebranded version of one of IRLAB's cameras, although I don't know which.
 
-Security: **completely insecure**. Most cheap cameras are insecure and untrustworthy. This one takes it to a whole new level: the RTSP URIs don't check credentials at all. Don't expose this camera to the Internet. Think twice about exposing it to the rest of your LAN.
+Security: **completely insecure**. Most cheap cameras are insecure and untrustworthy. This one takes it to a whole new level: the RTSP URIs don't require authentication at all, even though the UI does. Don't expose this camera to the Internet. Think twice about exposing it to the rest of your LAN.
 
 ONVIF:
    * address: This is _not_ on the standard HTTP port 80 along with the configuration UI. By default, it appears to be on port 85; this is configurable in the UI.
