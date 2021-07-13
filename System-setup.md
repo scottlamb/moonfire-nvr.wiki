@@ -1,5 +1,3 @@
-# System setup
-
 Tips for setting up your Linux system running Moonfire NVR.
 
 ## Realtime clock on Raspberry Pi
