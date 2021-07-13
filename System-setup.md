@@ -190,7 +190,7 @@ To fix this, you can buy an add-on RTC for your Pi such as [this DS3231 module](
 #!/bin/bash
 # Use add-on hardware RTC module. See /etc/systemd/system/addon-hwclock.service.
 
-# Be verbose so failures can be examined with `journalctl --unit add-hwclock`.
+# Be verbose so failures can be examined with `journalctl --unit addon-hwclock`.
 set -o errexit
 set -o xtrace
 
