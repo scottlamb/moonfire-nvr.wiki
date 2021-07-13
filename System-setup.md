@@ -1,5 +1,65 @@
 Tips for setting up your Linux system running Moonfire NVR.
 
+# Disable UAS
+
+Many Moonfire NVR setups run on cheap SBCs which have no built-in SATA; thus they use USB bridges to attach hard drives. Unfortunately cheap USB bridges often have a serious problem when running in "UAS" mode on Linux. This can cause filesystem corruption, as mentioned in the [hardware recommendations](Hardware-Recommendations) and [troubleshooting guide](https://github.com/scottlamb/moonfire-nvr/blob/master/guide/troubleshooting.md#uas-errors). (I'm unsure if the problem is with the devices' firmware, Linux's UAS implementation, or some combination.)
+
+I recommend proactively disabling UAS when setting up a USB bridge, rather than waiting to see if you get filesystem corruption. UAS is often [recommended](https://www.jeffgeerling.com/blog/2020/uasp-makes-raspberry-pi-4-disk-io-50-faster) because it improves I/O performance with SATA SSDs, but Moonfire NVR's performance will be perfectly fine without it.
+
+First, check if you're using UAS. In the output below, `Driver=uas` tells us we have a dangerous configuration.
+
+```
+$ lsusb -t
+/:  Bus 02.Port 1: Dev 1, Class=root_hub, Driver=xhci_hcd/4p, 5000M
+    |__ Port 1: Dev 2, If 0, Class=Mass Storage, Driver=uas, 5000M
+/:  Bus 01.Port 1: Dev 1, Class=root_hub, Driver=xhci_hcd/1p, 480M
+    |__ Port 1: Dev 2, If 0, Class=Hub, Driver=hub/4p, 480M
+```
+
+Then, use the `lsbusb` command without `-t` to get the vendor and product ID (`174c:55aa` in the output below):
+
+```
+$ lsusb
+Bus 002 Device 002: ID 174c:55aa ASMedia Technology Inc. Name: ASM1051E SATA 6Gb/s bridge, ASM1053E SATA 6Gb/s bridge, ASM1153 SATA 3Gb/s bridge, ASM1153E SATA 6Gb/s bridge
+...
+```
+
+Next, create a file which sets the `quirks:VID:PID:u` option (where `VID:PID` match the line above) on the `usb-storage` module, telling it to disable UAS:
+
+```
+$ sudo sh -c 'echo "options usb-storage quirks=174c:55aa:u" >> /etc/modprobe.d/blacklist_uas.conf'
+```
+
+If your system uses an initial ramfs, you'll need to regenerate it to include this new configuration. On Ubuntu systems:
+
+```
+$ sudo update-initramfs -u
+```
+
+(Raspberry Pi OS doesn't appear to use an initial ram fs. There, the command above will do nothing. That's fine.)
+
+Then, reboot:
+
+```
+$ sudo shutdown -r now
+```
+
+Most importantly, confirm your system no longer uses UAS. `lsusb -t` should now say `Driver=usb-storage` rather than `Driver=uas`, and you should see messages like the following in `journalctl`:
+
+```
+$ journalctl -b0
+Jul 12 07:51:36 nuc kernel: usb 2-1: new SuperSpeed Gen 1 USB device number 2 using xhci_hcd
+Jul 12 07:51:36 nuc kernel: usb 2-1: New USB device found, idVendor=174c, idProduct=55aa, bcdDevice= 1.00
+Jul 12 07:51:36 nuc kernel: usb 2-1: New USB device strings: Mfr=2, Product=3, SerialNumber=1
+Jul 12 07:51:36 nuc kernel: usb 2-1: Product: ASM1156-PM
+Jul 12 07:51:36 nuc kernel: usb 2-1: Manufacturer: ASMT
+Jul 12 07:51:36 nuc kernel: usb 2-1: SerialNumber: 00000000000000000000
+...
+Jul 12 07:51:36 nuc kernel: usb 2-1: UAS is ignored for this device, using usb-storage instead
+```
+
+You can find more information on [this `stackoverflow.com` question](https://unix.stackexchange.com/questions/239782/connection-problem-with-usb3-external-storage-on-linux-uas-driver-problem).
+
 # Realtime clock on Raspberry Pi
 
 Most Linux systems have a built-in battery-backed "realtime clock" (RTC). Since Linux 2.6, the kernel sets the system time on startup from this clock. This means that the time seen by applications will always be approximately correct, even after a long power outage. Later in the boot process a time syncer application (eg `systemd-timesyncd`, `chrony`, or `ntpd`) fetches exact correct time over the network. Often, the correction will be mild and done by "slewing" (adjusting the clock *rate*) rather than "stepping" (changing the *current time*).
