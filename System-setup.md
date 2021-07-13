@@ -1,5 +1,122 @@
 Tips for setting up your Linux system running Moonfire NVR.
 
+- [Configuring filesystems](#configuring-filesystems)
+  - [Root filesystem on flash](#root-filesystem-on-flash)
+  - [Sample directory filesystems on hard disks](#sample-directory-filesystems-on-hard-disks)
+- [Disable UAS](#disable-uas)
+- [Realtime clock on Raspberry Pi](#realtime-clock-on-raspberry-pi)
+  - [Create `/etc/addon-hwclock`](#create-etcaddon-hwclock)
+  - [Create `/etc/systemd/system/addon-hwclock.service`](#create-etcsystemdsystemaddon-hwclockservice)
+  - [Activate them](#activate-them)
+  - [Why not other ways?](#why-not-other-ways)
+
+# Configuring filesystems
+
+A typical Moonfire NVR setup stores its SQLite3 database on the root filesystem
+on some kind of flash device and sample files on dedicated hard drives.
+
+## Root filesystem on flash
+
+Moonfire NVR has no special requirements for the root filesystem. Your goal
+should be to avoid filesystem corruption without causing too many flash write
+cycles. If possible, choose forgiving hardware. Quoting the
+[hardware recommendations](Hardware-Recommendations#nvr-machine):
+
+> microSD cards have a reputation for wearing out. Prefer M.2 NVMe SSDs,
+> M.2/2.5" SATA SSDs, eMMC, or "high-endurance" microSD cards, in that order.
+
+If you're stuck with a generic microSD card, you'll need to be especially
+vigilant about write cycles.
+
+*   disable swap. `swapon` shouldn't show a swap partition or swap file. On
+    Debian-based systems, you can disable a swapfile with
+    `sudo systemctl disable dphys-swapfile && sudo systemctl stop dphys-swapfile`.
+    If you're short on RAM, consider [`zram-config`](https://github.com/ecdye/zram-config)
+    instead.
+
+*   ensure filesystem journalling is enabled. It usually is, but some cheap SBCs
+    disable it to reduce write cycles. Unfortunately, this comes at the expense
+    of a near certainty of eventually corrupting the filesystem. There are
+    wiser ways to reduce write cycles!
+
+    If using `ext4`, find the device name of your root filesystem via `df`, then
+    run `sudo tune2fs -l /path/to/device` to ensure it says
+    `Filesystem features: journal`. If not, enable it with
+    `sudo tune2fs -j /path/to/device` and reboot.
+
+*   decide where to keep the systemd log (confusingly also called a "journal").
+    On flash is best for debugging. On RAM is best for reducing write cycles.
+    Less common setups include on a hard disk (shared with a disk you use for
+    Moonfire NVR's sample data), over the network, or a hybrid setup where logs
+    are copied from RAM to permanent storage hourly or daily.
+
+    *   in RAM: add `Storage=volatile` to `/etc/systemd/journald.conf` and
+        reboot. See the [`journald.conf` manpage](https://www.freedesktop.org/software/systemd/man/journald.conf.html),
+        for more information.
+    *   on flash: this is the default on most systems. `journald.conf` defaults
+        to `auto`, which logs to disk if `/var/log/journal` exists, which it
+        usually does.
+    *   on disk:
+        *   symlink `/var/log/journal` to a subdirectory of your hard disk
+            mount point.
+        *   use `systemctl edit systemd-journald.service` to make `journald`
+            depend on your mount point by adding text like the following:
+            ```
+            [Unit]
+            RequireMountsFor=/path/to/mount
+            ```
+        *   set a `SystemMaxUse=` in your `/etc/journald.conf` and account for
+            its space when configuring Moonfire NVR's retention.
+        *   remove `nofail` from the `/etc/fstab` line for your disk if present.
+    *   in RAM, copied to flash or disk: see [log2ram](https://github.com/azlux/log2ram).
+    *   over the network: see [this `digitalocean.com` guide](https://www.digitalocean.com/community/tutorials/how-to-centralize-logs-with-journald-on-debian-10).
+
+*   look at the filesystem options for `/` via `fgrep ' / ' /proc/mounts`. There are several
+    options to reduce write cycles:
+
+    *   `relatime` or `noatime`: see `man 8 mount`.
+    *   `lazytime`: see `man 8 mount`.
+    *   `commit=300`: wait up to 5 minutes for some writes. The default is 5
+        *seconds* on ext4. See the manual page for your filesystem: `man 5 ext4`
+        or `man 5 btfs`.
+    *   `data=writeback`: see `man 5 ext4`. This can't be set in `/etc/fstab`.
+    *   `journal_async_commit`: see `man 5 ext4`. This can't be set in
+        `/etc/fstab`.
+
+    The options which can't be set in `/etc/fstab` have to be passed to the
+    kernel at boot time via its `rootflags=` commandline option. Trying to set
+    them in `/etc/fstab` will make your system boot with a read-only filesystem.
+    You'll have to undo this with `sudo mount -o remount,rw /path/to/device /`
+    and remove them. Some other options (at least `noatime`) *can't* be set
+    via `rootflags=` or your system won't boot at all until you remove them.
+
+*   consider using `syncsnoop-bpfcc`, `biosnoop-bpfcc`, or other BPF tools
+    to find recurring writes. These tools can be fussy to install and use but
+    will show you what's happening behind your back.
+
+## Sample directory filesystems on hard disks
+
+Moonfire NVR writes to these filesystems continuously, keeping them nearly full
+with large files. In general, write cycles are not a concern, although the
+same options described above can also be beneficial if the disks get too busy.
+(You can tell this via the `%util` column in `iostat -x`.)
+
+*   Filesystem choice: avoid copy-on-write filesystems like `btrfs` in favor of
+    old-fashioned `ext4`. Copy-on-write filesystems can have strange behaviors
+    when nearly full. E.g. deletes can fail due to insufficient disk space.
+*   Consider using `mkfs.ext4 -T largefile` to create the filesystem. The
+    `-T largefile` will give you about 1.5% more disk space. The cost is that
+    you won't be able to fill the filesystem with tiny files, but this isn't
+    a problem with Moonfire NVR.
+*   Consider reducing the
+    [superuser reserve](https://unix.stackexchange.com/q/7950/10718) from its
+    default 5%. This reserve was created to allow the superuser to log in and
+    recover from a full disk. This isn't relevant for a filesystem dedicated to
+    an application. I don't recommend a 0% reserve because you may start to have
+    excess fragmentation, but even 1% is likely fine on ext4. You can lower the
+    reserve to 1% when creating the filesystem via `mkfs.ext4 -m 1` or after the
+    fact via `tunefs -m 1`.
+
 # Disable UAS
 
 Many Moonfire NVR setups run on cheap SBCs which have no built-in SATA; thus they use USB bridges to attach hard drives. Unfortunately cheap USB bridges often have a serious problem when running in "UAS" mode on Linux. This can cause filesystem corruption, as mentioned in the [hardware recommendations](Hardware-Recommendations) and [troubleshooting guide](https://github.com/scottlamb/moonfire-nvr/blob/master/guide/troubleshooting.md#uas-errors). (I'm unsure if the problem is with the devices' firmware, Linux's UAS implementation, or some combination.)

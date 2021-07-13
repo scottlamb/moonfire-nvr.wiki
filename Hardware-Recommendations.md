@@ -1,5 +1,12 @@
 Note: Moonfire NVR will run on almost any hardware, under Linux, macOS, or likely any other POSIX-compatible system. It should support recording (if not on-camera motion detection) from any RTSP camera. And it currently has only one developer working very part-time toward its "minimum viable product" (see [open issues](https://github.com/scottlamb/moonfire-nvr/issues?q=is%3Aopen+is%3Aissue+milestone%3A1.0)), so it's not yet recommended as your first (or even only) NVR. Those are all good reasons to try it on hardware you already own before spending money!
 
+- [Full example budget setup](#full-example-budget-setup)
+- [Full example nicer setup](#full-example-nicer-setup)
+- [NVR machine](#nvr-machine)
+- [Hard drives](#hard-drives)
+- [PoE switches and networking](#poe-switches-and-networking)
+- [Cameras](#cameras)
+
 # Full example budget setup
 
 Here's an example setup with prices as of 11 Feb 2021. It totals $784, includes 4 cameras, and has room for expansion. You'll also need: some determination, Ethernet cables, a free port on your main home switch, and the effort to wire the cameras through your walls. You may also want: [a real-time clock add-on](System-setup#realtime-clock-on-raspberry-pi) and a USB Ethernet adapter (see discussion at "PoE switches and networking").
