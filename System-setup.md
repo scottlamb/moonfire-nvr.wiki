@@ -28,8 +28,8 @@ cycles. If possible, choose forgiving hardware. Quoting the
 If you're stuck with a generic microSD card, you'll need to be especially
 vigilant about write cycles.
 
-*   disable swap. `swapon` shouldn't show a swap partition or swap file. On
-    Debian-based systems, you can disable a swapfile with
+*   disable swap. `swapon --show` shouldn't show a swap partition or swap file.
+    On Debian-based systems, you can disable a swapfile with
     `sudo systemctl disable dphys-swapfile && sudo systemctl stop dphys-swapfile`.
     If you're short on RAM, consider [`zram-config`](https://github.com/ecdye/zram-config)
     instead.
