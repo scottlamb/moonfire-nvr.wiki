@@ -2,7 +2,7 @@ Note: Moonfire NVR will run on almost any hardware, under Linux, macOS, or likel
 
 # Full example budget setup
 
-Here's an example setup with prices as of 11 Feb 2021. It totals $784, includes 4 cameras, and has room for expansion. You'll also need: some determination, Ethernet cables, a free port on your main home switch, and the effort to wire the cameras through your walls. You may also want: a real-time clock add-on and a USB Ethernet adapter (see discussion at "PoE switches and networking").
+Here's an example setup with prices as of 11 Feb 2021. It totals $784, includes 4 cameras, and has room for expansion. You'll also need: some determination, Ethernet cables, a free port on your main home switch, and the effort to wire the cameras through your walls. You may also want: [a real-time clock add-on](System-setup#realtime-clock-on-raspberry-pi) and a USB Ethernet adapter (see discussion at "PoE switches and networking").
 
 Even though at its core this runs on a $35 single-board computer, this setup is expected to perform well with Moonfire NVR today. Some caveats apply:
 
@@ -57,7 +57,7 @@ This setup is a couple steps up in quality of every component, for a total of $1
 
 Here are some machines which would work well:
 
-1.   [Raspberry Pi 4 Model B](https://www.raspberrypi.org/products/raspberry-pi-4-model-b/). The 2 GiB model will suffice. This is the cheapest hardware you're likely to find. You'll need a board, case with a heat sink, power supply, flash, USB enclosure, and hard drive. Consider buying and installing a [real-time clock module](https://thepihut.com/blogs/raspberry-pi-tutorials/17209332-adding-a-real-time-clock-to-your-raspberry-pi). For best reliability and speed, we recommend [USB booting](https://www.raspberrypi.org/documentation/hardware/raspberrypi/bootmodes/msd.md) from a 2.5" SATA SSD rather than using a microSD card.
+1.   [Raspberry Pi 4 Model B](https://www.raspberrypi.org/products/raspberry-pi-4-model-b/). The 2 GiB model will suffice. This is the cheapest hardware you're likely to find. You'll need a board, case with a heat sink, power supply, flash, USB enclosure, and hard drive. Consider buying and installing a [real-time clock module](System-setup#realtime-clock-on-raspberry-pi). For best reliability and speed, we recommend [USB booting](https://www.raspberrypi.org/documentation/hardware/raspberrypi/bootmodes/msd.md) from a 2.5" SATA SSD rather than using a microSD card.
 2.   [ODROID-N2+](https://www.hardkernel.com/shop/odroid-n2-with-4gbyte-ram-2/). This machine is noticeably faster than the Raspberry Pi 4 and comes with a real-time clock and adequate cooling. You'll also need the power supply, case, RTC backup battery, and flash (eMMC or perhaps a SATA SSD alongside your hard drive in a 2-bay USB SATA enclosure).
 3.   ODROID-H2+, as in the "Full example nicer setup" above.
 4.   a used [Intel NUC](https://www.ebay.com/b/Intel-NUC-PC-Desktops-All-In-One-Computers/179/bn_55175764). New Intel NUCs are considerably more expensive than new ARM single-board computers. But you can likely find a used older model for $200–$300 with RAM, SSD, case, and power supply included that will be considerably faster than brand-new ARM SBCs.
