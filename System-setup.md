@@ -90,9 +90,11 @@ vigilant about write cycles.
     and remove them. Some other options (at least `noatime`) *can't* be set
     via `rootflags=` or your system won't boot at all until you remove them.
 
-*   consider using `syncsnoop-bpfcc`, `biosnoop-bpfcc`, or other BPF tools
-    to find recurring writes. These tools can be fussy to install and use but
-    will show you what's happening behind your back.
+*   consider using a IO tracing tool to find recurring writes.
+    Eg. `sudo btrace -a write /dev/sdb` will list all write operations on
+    `/dev/sdb` as they happen. (On Debian-based systems, install it first with
+    `sudo apt install blktrace`.) These tools aren't user-friendly but they
+    can tell you exactly what's going on.
 
 ## Sample directory filesystems on hard disks
 
