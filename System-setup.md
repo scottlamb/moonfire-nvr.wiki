@@ -229,7 +229,7 @@ After=fake-hwclock.service
 
 # Filesystems record their last mount time; fsck complains if it's in the future.
 # Run before the first fsck to avoid this. Earlier in the boot process is better anyway.
-Before=sysinit.target systemd-fsck-root.service
+Before=sysinit.target systemd-fsck-root.service time-set.target
 Conflicts=shutdown.target
 
 # Note because of the WantedBy=sysinit.target, the system will boot into
