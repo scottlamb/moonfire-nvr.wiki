@@ -30,4 +30,8 @@ These specifications have information that would be helpful in implementing many
 
 # RTSP streaming standards
 
-TODO: link to most relevant RTSP/RTP/SSDP RFCs.
+*   [RFC 2326](https://datatracker.ietf.org/doc/html/rfc2326) defines RTSP/1.0, the version used by ONVIF IP cameras. It's defined in terms of other protocols, including SDP and RTP.
+*   [RFC 3550](https://datatracker.ietf.org/doc/html/rfc3550) defines RTP.
+*   [RFC 8866](https://datatracker.ietf.org/doc/html/rfc8866) defines SDP.
+*   [RFC 6184](https://datatracker.ietf.org/doc/html/rfc6184) defines the payload format for H.264 over RTP.
+*   [RFC 3640](https://datatracker.ietf.org/doc/html/rfc3640) defines the payload format for AAC over RTP. (It also defines the payload format for the older mp4 video format. This is different from H.264, and no one uses it anymore.)
