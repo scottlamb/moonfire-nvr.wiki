@@ -90,6 +90,18 @@ vigilant about write cycles.
     and remove them. Some other options (at least `noatime`) *can't* be set
     via `rootflags=` or your system won't boot at all until you remove them.
 
+*   consider increasing the system-wide (not per-filesystem) time and memory
+    thresholds for forcing dirty pages to be flushed to disk. You can do this
+    by adding lines such as the following to `/etc/sysctl.conf`:
+    ```
+    vm.dirty_writeback_centisecs=30000
+    vm.dirty_background_ratio=50
+    vm.dirty_ratio=80
+    ```
+    These take effect on boot or immediately after running `sudo sysctl -p`.
+    [This `lonesysadmin.net` article](https://lonesysadmin.net/2013/12/22/better-linux-disk-caching-performance-vm-dirty_ratio/)
+    describes these in detail.
+
 *   consider using a IO tracing tool to find recurring writes.
     Eg. `sudo btrace -a write /dev/sdb` will list all write operations on
     `/dev/sdb` as they happen. (On Debian-based systems, install it first with
