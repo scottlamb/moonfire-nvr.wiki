@@ -217,7 +217,7 @@ if [[ "$1" = "start" ]]; then
     # /usr/bin/dtc --in-format fs /proc/device-tree
     # /usr/sbin/i2cdetect -y 1
 
-    echo ds1307 0x68 > /sys/class/i2c-adapter/i2c-1/new_device
+    echo ds3231 0x68 > /sys/class/i2c-adapter/i2c-1/new_device
 
     # Debugging, again.
     # /usr/bin/dtc --in-format fs /proc/device-tree
