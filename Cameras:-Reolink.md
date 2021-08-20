@@ -31,3 +31,20 @@ On-camera motion detection:
 *   ONVIF PullPoint stream: broken. `PullMessagesRequest` drops the HTTP connection without responding.
 *   ONVIF / WS Base Notifications (callbacks): seems to work in limited testing. This is an [awkward API](http://community.geniusvision.net/platform/cprndr/ta/onvifimpfaq/entry-h.tt7i90tcrqic.html), though.
 *   Reolink proprietary API: `/api.cgi?cmd=GetMdState` is a polling-based API. Untested but probably works.
+
+# Reolink RLC-822A, hardware version IPC_523128M8MP
+
+Not currently recommended. May improve with updated firmware.
+
+Basic compatibility: the firmware this camera ships with (`v3.0.0.177_21012107`, as of 19 Aug 2021) doesn't support H.264 on the main stream, only H.265. [Browsers don't support H.265](https://caniuse.com/hevc), and so neither does Moonfire NVR (see [#33](https://github.com/scottlamb/moonfire-nvr/issues/33)). However, if you write to Reolink support, they will send you a beta firmware which uses H.264 on the main stream, and so Moonfire NVR can support it.
+
+Future on-NVR analytics support: this planned feature will need a "Goldilocks" stream: high enough resolution to zoom in on a portion of the image and run an object detection model, low enough resolution and frame rate that the NVR machine can decode streams from all cameras in real time. This camera doesn't have one:
+
+*   the "clear" stream is too expensive. The only resolution choices are 3840x2160, 2560x1440, or 2304x1296.
+*   the "fluent" stream is too low-quality, at a fixed resolution of 640x360.
+
+Ideally Reolink would support three streams (as some other brands' cameras do):
+
+*   a full-resolution, high-frame rate stream for forensics
+*   a medium-resolution, low-frame rate (or temporal SVC-enabled) stream for object detection. 1280x720 at 5 fps might be about right.
+*   a low-resolution stream for mobile live streams.
