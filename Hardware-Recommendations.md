@@ -139,4 +139,14 @@ Note that IP cameras are notoriously insecure. You'll likely want the ability to
 
 # Cameras
 
-Look at the [IP Cam Talk Cliff Notes](https://ipcamtalk.com/wiki/ip-cam-talk-cliff-notes/) and browse their [IP Cameras forum](https://ipcamtalk.com/forums/ip-cameras.4/). Look at the "Cameras: *&lt;brand&gt;*" pages here for any Moonfire NVR-specific notes, but any newer Dahua or Hikvision camera is likely to work reasonably well with Moonfire NVR.
+Look at the [IP Cam Talk Cliff Notes](https://ipcamtalk.com/wiki/ip-cam-talk-cliff-notes/) and browse their [IP Cameras forum](https://ipcamtalk.com/forums/ip-cameras.4/). Look at the "Cameras: *&lt;brand&gt;*" pages here for any Moonfire NVR-specific notes.
+
+Some general properties to consider:
+
+*   blood cameras. Three major Chinese manufacturers (Dahua, Hikvision, and Uniview) are widely believed to be actively supporting the Uyghur genocide. I try to avoid buying new models from these brands! Unfortunately it's easy to buy them accidentally because they're often sold under different brand names.
+*   sensor size and night image quality. Larger sensors are more important than high resolution.
+*   triple-stream. To support upcoming on-NVR analytics, the ideal camera supports three customizable H.264 streams:
+    *   forensic quality: full resolution, high frame rate (~30 fps), high bitrate.
+    *   analytics quality: medium resolution (around 1280x720 or 1920x1080), low frame rate (~5 fps), high bitrate.
+    *   mobile quality: low resolution (around 720x480), low bitrate.
+*   standards compliance. I've yet to see a camera that correctly implements RTSP and ONVIF, but some are better than others.
