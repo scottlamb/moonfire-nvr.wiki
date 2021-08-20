@@ -143,7 +143,7 @@ Look at the [IP Cam Talk Cliff Notes](https://ipcamtalk.com/wiki/ip-cam-talk-cli
 
 Some general properties to consider:
 
-*   blood cameras. Three major Chinese manufacturers (Dahua, Hikvision, and Uniview) are widely believed to be actively supporting the Uyghur genocide. I try to avoid buying new models from these brands! Unfortunately it's easy to buy them accidentally because they're often sold under different brand names.
+*   blood cameras. Three major Chinese manufacturers (Dahua, Hikvision, and Uniview) are widely believed to be actively supporting the Uyghur genocide. I try to avoid buying new models from these manufacturers! Unfortunately it's easy to buy them accidentally because they're often resold under different brand names.
 *   sensor size and night image quality. Larger sensors are more important than high resolution.
 *   triple-stream. To support upcoming on-NVR analytics, the ideal camera supports three customizable H.264 streams:
     *   forensic quality: full resolution, high frame rate (~30 fps), high bitrate.
