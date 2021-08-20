@@ -46,5 +46,5 @@ Future on-NVR analytics support: this planned feature will need a "Goldilocks" s
 Ideally Reolink would support three streams (as some other brands' cameras do):
 
 *   a full-resolution, high-frame rate stream for forensics
-*   a medium-resolution, low-frame rate (or temporal SVC-enabled) stream for object detection. 1280x720 at 5 fps might be about right.
+*   a medium-resolution, low-frame rate (or temporal SVC-enabled) stream for on-NVR analytics. 1280x720 at 5 fps might be about right.
 *   a low-resolution stream for mobile live streams.
