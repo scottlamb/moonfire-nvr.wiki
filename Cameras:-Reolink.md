@@ -43,8 +43,8 @@ Future on-NVR analytics support: this planned feature will need a "Goldilocks" s
 *   the "clear" stream is too expensive. The only resolution choices are 3840x2160, 2560x1440, or 2304x1296.
 *   the "fluent" stream is too low-quality, at a fixed resolution of 640x360.
 
-Ideally Reolink would support three streams (as some other brands' cameras do):
+Ideally Reolink would support three configurable streams (as some other brands' cameras do):
 
 *   a full-resolution, high-frame rate stream for forensics
-*   a medium-resolution, low-frame rate (or temporal SVC-enabled) stream for on-NVR analytics. 1280x720 at 5 fps might be about right.
+*   a medium-resolution, low-frame rate (or temporal SVC-enabled) stream for on-NVR analytics. 1280x720 or 1920x1080 at 5 fps might be about right.
 *   a low-resolution stream for mobile live streams.
