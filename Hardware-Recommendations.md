@@ -147,6 +147,6 @@ Some general properties to consider:
 *   sensor size and night image quality. Larger sensors are more important than high resolution.
 *   triple-stream. To support upcoming on-NVR analytics, the ideal camera supports three customizable H.264 streams:
     *   forensic quality: full resolution, high frame rate (~30 fps), high bitrate.
-    *   analytics quality: medium resolution (around 1280x720 or 1920x1080), low frame rate (~5 fps), high bitrate.
+    *   analytics quality: medium resolution (eg 720x480, 1280x720, or 1920x1080, depending on available decoding power), low frame rate (~5 fps), high bitrate.
     *   mobile quality: low resolution (around 720x480), low bitrate.
 *   standards compliance. I've yet to see a camera that correctly implements RTSP and ONVIF, but some are better than others.
