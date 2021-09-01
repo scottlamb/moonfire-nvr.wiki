@@ -66,9 +66,10 @@ Here are some machines which would work well:
 
 1.   [Raspberry Pi 4 Model B](https://www.raspberrypi.org/products/raspberry-pi-4-model-b/). The 2 GiB model will suffice. This is the cheapest hardware you're likely to find. You'll need a board, case with a heat sink, power supply, flash, USB enclosure, and hard drive. Consider buying and installing a [real-time clock module](System-setup#realtime-clock-on-raspberry-pi). For best reliability and speed, we recommend [USB booting](https://www.raspberrypi.org/documentation/hardware/raspberrypi/bootmodes/msd.md) from a 2.5" SATA SSD rather than using a microSD card.
 2.   [ODROID-N2+](https://www.hardkernel.com/shop/odroid-n2-with-4gbyte-ram-2/). This machine is noticeably faster than the Raspberry Pi 4 and comes with a real-time clock and adequate cooling. You'll also need the power supply, case, RTC backup battery, and flash (eMMC or perhaps a SATA SSD alongside your hard drive in a 2-bay USB SATA enclosure).
-3.   ODROID-H2+, as in the "Full example nicer setup" above.
-4.   a used [Intel NUC](https://www.ebay.com/b/Intel-NUC-PC-Desktops-All-In-One-Computers/179/bn_55175764). New Intel NUCs are considerably more expensive than new ARM single-board computers. But you can likely find a used older model for $200–$300 with RAM, SSD, case, and power supply included that will be considerably faster than brand-new ARM SBCs.
-5.   a [HPE MicroServer](https://buy.hpe.com/us/en/servers/proliant-microserver/proliant-microserver/proliant-microserver/hpe-proliant-microserver-gen10/p/1009955118), whether new/latest generation or not.
+3.   nVidia Jetson Nano Developer Kit
+4.   ODROID-H2+, as in the "Full example nicer setup" above.
+5.   a used [Intel NUC](https://www.ebay.com/b/Intel-NUC-PC-Desktops-All-In-One-Computers/179/bn_55175764). New Intel NUCs are considerably more expensive than new ARM single-board computers. But you can likely find a used older model for $200–$300 with RAM, SSD, case, and power supply included that will be considerably faster than brand-new ARM SBCs.
+6.   a [HPE MicroServer](https://buy.hpe.com/us/en/servers/proliant-microserver/proliant-microserver/proliant-microserver/hpe-proliant-microserver-gen10/p/1009955118), whether new/latest generation or not.
 
 A few things to consider:
 
@@ -76,6 +77,7 @@ A few things to consider:
    * RAM. Moonfire NVR can run on a 1 GiB machine. If you want to compile locally, 1 GiB likely isn't enough but may work with [zram](https://en.wikipedia.org/wiki/Zram) to stretch it. 2 GiB should work today; 4 GiB is more comfortable and future-proof.
    * CPU speed. Again, Moonfire NVR is undemanding to run, but faster processors will be more versatile as new features are added and better support compiling locally. x86-64 processors are still the best.
    * flash storage which supports many write cycles. microSD cards have a reputation for wearing out. Prefer M.2 NVMe SSDs, M.2/2.5" SATA SSDs, eMMC, or "high-endurance" microSD cards, in that order. As for endurance microsD cards, [tomshardware: Best MicroSD Cards for Raspberry Pi](https://www.tomshardware.com/best-picks/raspberry-pi-microsd-cards) mentions the Samsung Pro Endurance line.
+   * Hardware H.264 decode capability, for on-NVR analytics. The nVidia Jetson line excels in this area.
    * USB3, SATA, and M.2 expansion options. On-NVR motion detection is still unimplemented (see [issue #30](https://github.com/scottlamb/moonfire-nvr/issues/30)) but likely will work best with a [Coral USB Accelerator](https://coral.withgoogle.com/products/accelerator/) or [Coral M.2 Accelerator](https://coral.ai/products/m2-accelerator-ae). You'll likely also connect the hard drive via USB, unless direct SATA is available. USB2 bandwidth would be tight, so look for systems with at least two USB3 ports. And USB-to-SATA adapters can be flaky, so on-board SATA is best.
    * Real-time clock with battery backup. It's best if your system can start up from power failure with no Internet connection and have an accurate time immediately.
    * Low power draw. You'll likely run your NVR 24x7, so larger used hardware that seems like a good bargain at first may not be so cheap in the long term.
