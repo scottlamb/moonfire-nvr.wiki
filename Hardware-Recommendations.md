@@ -155,4 +155,4 @@ components from Hikvision, Dahua or contain HiSilicon SoCs".
     *   analytics quality: medium resolution (eg 720x480, 1280x720, or 1920x1080, depending on available decoding power), low frame rate (~5 fps), high bitrate.
     *   mobile quality: low resolution (around 720x480), low bitrate.
 *   standards compliance. I've yet to see a camera that correctly implements RTSP and ONVIF, but some are better than others.
-*   form factor. I prefer "eyeball" cameras over "bullet" cameras because the latter seem to accumulate more spider webs.
+*   form factor. I prefer "eyeball" cameras over "bullet" cameras because the latter seem to accumulate more spider webs.  Bullet cameras, e.g. having a barrel on a swivel stick, also can have their barrel moved with a long pole or stick by someone not wanting the camera to monitor them, you simply push the barrel to point to sky or elsewhere; "eyeball" cameras cannot be so easily tampered with.  If your camera can be accessed by a person with an 8' pole, go for the "eyeball."
