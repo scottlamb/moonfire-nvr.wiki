@@ -112,6 +112,8 @@ You might buy an internal hard drive and USB3 enclosure separately. If so, consi
 
 # PoE switches and networking
 
+PoE = [Power over Ethernet](https://en.wikipedia.org/wiki/Power_over_Ethernet) describes systems that pass electric power along with data on twisted-pair Ethernet cabling.  You can deliver power to your cameras using a twisted pair of the cable that is not used for data.  This saves having to provide a power source at the camera.
+
 YuanLey has a couple switch models that are quite inexpensive for their specifications. (Note however this writer hasn't tried them, and their VLAN functionality is [unusual](https://www.amazon.com/ask/questions/Tx348IYQYSJ432L?_encoding=UTF8&sort=helpful&ref_=pe_623860_70668520_ans_notf_saa_aas) if not [broken](https://www.youtube.com/watch?v=uvqkHI4sCNM). They definitely don't support IEEE 802.1q VLAN tagging.)
 
    * [YuanLey 8 Port PoE Switch, 2 UpLink Gigabit, PoE Plus 802.3af/at, 120W Built-in Power, Vlan Up to 250m, Metal Plug & Play Network Switch](https://www.amazon.com/YuanLey-Ethernet-Gigabit-1000Mbps-Unmanaged/dp/B07H8YN9C3)
