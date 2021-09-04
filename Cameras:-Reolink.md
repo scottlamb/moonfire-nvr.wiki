@@ -49,4 +49,6 @@ Ideally Reolink would support three configurable streams (as some other brands' 
 *   a medium-resolution, low-frame rate (or temporal SVC-enabled) stream for on-NVR analytics. 1280x720 or 1920x1080 at 5 fps might be about right.
 *   a low-resolution stream for mobile live streams.
 
+# Other Reolink Information
+
 A interesting page, [Hacking Reolink cameras for fun and profit](https://www.thirtythreeforty.net/posts/2020/05/hacking-reolink-cameras-for-fun-and-profit/), describe George Hilliard's "pwning" [owning] the operating system within a Reolink camera and then installing gstreamer to replace Reolink's server.  The RLC-410 and RLC-420 use the open source [Live555 Streaming Media Server](http://live555.com/) as the server within the camera.
