@@ -21,7 +21,7 @@ In early tests, this looks like a good camera to use with Moonfire NVR:
 
 As of firmware V1.02_2021_04_08.
 
-*Audio/UI oddity:* the camera ships with audio disabled, although its ONVIF `GetProfiles` response says otherwise. You must enable audio in the web UI. Unfortunately when using a modern web browser, the audio settings are hidden. You'll have to log in with an old version Internet Explorer and GeoVision's plugin. Once you enable audio in the UI, the camera will send G.711 audio over RTSP.
+*Audio/UI oddity:* the camera ships with audio disabled, although its ONVIF `GetProfiles` response says otherwise. You must enable audio in the web UI. Unfortunately when using a modern web browser, the audio settings are hidden. You'll have to log in with an old version of Internet Explorer and GeoVision's plugin. Once you enable audio in the UI, the camera will send G.711 audio over RTSP.
 
 *SDP compliance:* [scottlamb/retina#33](https://github.com/scottlamb/retina/issues/33): RFC 8866 section 9 mandates that the session description include at least one `t=` line. The SDP in this camera's DESCRIBE response doesn't. It skip directly from "c=" to "a=", which is not allowed. With Moonfire NVR 0.6.4, use `--rtsp-library=ffmpeg` to work around this bug. This won't be necessary with the next Moonfire NVR release.
 
