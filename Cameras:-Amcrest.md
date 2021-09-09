@@ -1,3 +1,5 @@
+**Note:** Many if not all Amcrest cameras are rebrands of [Dahua](https://github.com/scottlamb/moonfire-nvr/wiki/Cameras:-Dahua) models.  Moonfire NVR's author discourages buying Dahua cameras for ethical reasons. He believes that Dahua is [writing custom software](https://ipvm.com/reports/dahua-uyghur-warning) to support the [Uyghur genocide](https://en.wikipedia.org/wiki/Uyghur_genocide). Keep using any Amcrest/Dahua cameras you already own, but please don't buy more!
+
 # Amcrest IP2M-841
 
 Both main and sub streams work with [moonfire-nvr](https://github.com/scottlamb/moonfire-nvr) on the RTSP URIs streams specified below.
