@@ -1,18 +1,38 @@
-Reolink is a budget camera brand that is [not well-loved](https://ipcamtalk.com/threads/why-the-hate-for-reolink.44172/#post-406389) on the ipcamtalk.com forums.
+# Reolink
 
-# Reolink RLC-410, hardware version IPC_3816M
+Pros:
 
-Not recommended! This model is [discontinued](https://www.reddit.com/r/reolinkcam/comments/kl7ac8/rlc422w_hw_ver_ipc_3816m_firmware_update/gh9qyzo/). As of 2021-04-29, the latest firmware is [v2.0.0.1441_19032101](https://support.reolink.com/hc/en-us/articles/360021715373-03-21-2019-Firmware-for-Reolink-IP-Cameras-IPC-3816M-), released 2019-03-21.
+*   All cameras from this brand are very affordable.
+*   Responsive support. When Moonfire NVR's author reported the [stale TCP session bug](https://github.com/scottlamb/retina/issues/17) to them, they prepared new RLC-420-5MP firmware that incorporated the fix.
+*   Not believed to be involved in the Uyghur genocide.
+
+Cons:
+
+*   Their firmware is buggier and less configurable than some other brands.
+*   The models Moonfire NVR's author has tried don't offer a mid-resolution stream that would be ideal for on-NVR analytics.
+*   No models with large sensors, so night image quality will suffer.
+*   [Not well-loved](https://ipcamtalk.com/threads/why-the-hate-for-reolink.44172/#post-406389) on the ipcamtalk.com forums.
+
+Reolink cameras support three streaming protocols:
+
+*   RTSP (newer models) via the live555 server. Note that all versions of live555 are somewhat buggy, and the ancient versions of live555 used by many Reolink cameras are even more so.
+*   Their proprietary "Baichuan" protocol. There's a third-party, Free Software proxy called [Neolink](https://github.com/thirtythreeforty/neolink) that can speak RTSP to clients and Baichuan to some Reolink models.
+*   RTMP.
+
+Moonfire NVR currently only supports RTSP, but older models may work via Neolink.
 
 RTSP URLs:
 
 *   main (aka "clear") stream: `rtsp://ip:554/h264Preview_01_main`
 *   sub (aka "fluid") stream: `rtsp://ip:554/h264Preview_01_sub`
 
+## Reolink RLC-410, hardware version IPC_3816M
 
-basic RTSP streaming support:
+Not recommended! This model is [discontinued](https://www.reddit.com/r/reolinkcam/comments/kl7ac8/rlc422w_hw_ver_ipc_3816m_firmware_update/gh9qyzo/) and won't get any updates for its buggy firmware. The final firmware version [v2.0.0.1441_19032101](https://support.reolink.com/hc/en-us/articles/360021715373-03-21-2019-Firmware-for-Reolink-IP-Cameras-IPC-3816M-), released 2019-03-21, uses the ancient `LIVE555 Streaming Media v2013.04.08`.
 
-*   serious bug: RTSP sessions sometimes receive unexpected RTP data streams, even prior to authentication, as described [here](https://github.com/scottlamb/moonfire-nvr/issues/114#issuecomment-829847828).
+Basic RTSP streaming support:
+
+*   serious bug: based on the ancient `LIVE555 Streaming Media v2013.04.08` which doesn't properly clean up RTSP TCP sessions, as described in [retina#17](https://github.com/scottlamb/retina/issues/17).
 *   common bug: RTP timestamps jump forward or backward when the clock is adjusted (periodically via SNTP). This violates [RFC 3550 section 5.1](https://tools.ietf.org/html/rfc3550#section-5.1), which says "The sampling instant MUST be derived from a clock that increments monotonically and linearly in time to allow synchronization and jitter calculations (see Section 6.4.1)". Currently Moonfire NVR drops the connection on backward time jumps.
 *   minor bug: the RTSP implementation sends the `ssrc` as an attribute in the `PLAY` response's `RTP-Info` header, where it should be an attribute of the `SETUP` response's `Transport` header.
 *   The sub stream is a very low resolution (640x352) which may be inadequate for good on-camera analytics.
@@ -32,7 +52,15 @@ On-camera motion detection:
 *   ONVIF / WS Base Notifications (callbacks): seems to work in limited testing. This is an [awkward API](http://community.geniusvision.net/platform/cprndr/ta/onvifimpfaq/entry-h.tt7i90tcrqic.html), though.
 *   Reolink proprietary API: `/api.cgi?cmd=GetMdState` is a polling-based API. Untested but probably works.
 
-# Reolink RLC-822A, hardware version IPC_523128M8MP
+## Reolink RLC-420-5MP, hardware version IPC_51516M5M
+
+As of 2021-09-16, the latest released firmware uses `LIVE555 Streaming Media v2013.04.08` with the stale TCP session bug described at [retina#17](https://github.com/scottlamb/retina/issues/17). However, they've prepared an unreleased [firmware v3.0.0.589_21091583](https://reolink.zendesk.com/attachments/token/HkpMqwJfjdnSOxAmn5pm6w9rZ/?name=IPC_51516M5M.589_21091583.RLC-420-5MP.SC5035.5MP.REOLINK.pak) based on `LIVE555 Streaming Media v2020.08.12`.
+
+*   Main stream can be configured to 2560x1920, 2560x1440, 2048x1536, or 2304x1296.
+*   Sub stream is fixed at 640x480.
+*   No third stream support.
+
+## Reolink RLC-822A, hardware version IPC_523128M8MP
 
 Not currently recommended. May improve with updated firmware.
 
@@ -49,6 +77,8 @@ Ideally Reolink would support three configurable streams (as some other brands' 
 *   a medium-resolution, low-frame rate (or temporal SVC-enabled) stream for on-NVR analytics. 1280x720 or 1920x1080 at 5 fps might be about right.
 *   a low-resolution stream for mobile live streams.
 
-# Other Reolink Information
+## Running custom firmware on the camera
 
-A interesting page, [Hacking Reolink cameras for fun and profit](https://www.thirtythreeforty.net/posts/2020/05/hacking-reolink-cameras-for-fun-and-profit/), describe George Hilliard's "pwning" [owning] the operating system within a Reolink camera and then installing gstreamer to replace Reolink's server.  The RLC-410 and RLC-420 use the open source [Live555 Streaming Media Server](http://live555.com/) as the server within the camera.
+*   [Hacking Reolink cameras for fun and profit](https://www.thirtythreeforty.net/posts/2020/05/hacking-reolink-cameras-for-fun-and-profit/), describe George Hilliard's "pwning" [owning] the operating system within a Reolink camera by desoldering the flash and replacing it with a socket. He then proceeded to reverse-engineer the Baichuan protocol.
+*   [hn/reolink-camera](https://github.com/hn/reolink-camera) describes how to alter the firmware to add SSH access. This technique involves less soldering: just adding wires to the serial console header.
+*   Unsure if it's possible to simply load altered firmware without any soldering via the camera's UI. Some manufacturers' update UIs require signed firmware; Reolink may or may not do this.
