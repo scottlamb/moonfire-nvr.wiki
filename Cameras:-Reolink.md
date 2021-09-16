@@ -81,4 +81,4 @@ Ideally Reolink would support three configurable streams (as some other brands' 
 
 *   [Hacking Reolink cameras for fun and profit](https://www.thirtythreeforty.net/posts/2020/05/hacking-reolink-cameras-for-fun-and-profit/), describe George Hilliard's "pwning" [owning] the operating system within a Reolink camera by desoldering the flash and replacing it with a socket. He then proceeded to reverse-engineer the Baichuan protocol.
 *   [hn/reolink-camera](https://github.com/hn/reolink-camera) describes how to alter the firmware to add SSH access. This technique involves less soldering: just adding wires to the serial console header.
-*   Unsure if it's possible to simply load altered firmware without any soldering via the camera's UI. Some manufacturers' update UIs require signed firmware; Reolink may or may not do this.
+*   [hn/reolink-camera#5](https://github.com/hn/reolink-camera/pull/5) adds an option to the script to alter a `.pak` file so altered firmware can be simply uploaded to the camera through its UI. No hardware modification required.
