@@ -1,5 +1,16 @@
 Moonfire NVR implements or uses various standards. They can be hard to track down. Here are a few links.
 
+# General notes on standards organizations
+
+*   ISO/IEC controls many of the relevant standards. Unfortunately you often need to jump through hoops to get copies of their standards.
+    *   It's unreasonable for an individual to pay for ISO/IEC standards. Not only are they often CHF 198 apiece, but to do anything you need a long list of interrelated ones. We're talking new car money here.
+    *   Older revisions of ISO/IEC standards are more likely to be available for free than current revisions and almost as good. ISO/IEC rarely breaks compatibility; more often revisions make minor clarifications and add new parts that are less widely implemented.
+    *   ISO/IEC sometimes removes standards from their [publicly available standards page](https://standards.iso.org/ittf/PubliclyAvailableStandards/), but [archive.org remembers](https://web.archive.org/web/*/https://standards.iso.org/ittf/PubliclyAvailableStandards/).
+    *   Sometimes there's an equivalent standard from another organization that is free. For example, ITU T.REC H.264 is word-for-word identical to ISO/IEC 14496-10. Even within the list of ISO/IEC standards, sometimes there are near-equivalent standards. I believe some of ISO/IEC 14496-* is based on ISO/IEC 13818-*.
+    *   Sometimes you can find committee drafts of ISO/IEC standards which I'm told are effectively the same as the published standard, and possibly are redistributable (verify this first). Please edit this page if you have a reliable way of finding them.
+*   IETF RFCs are all freely available.
+*   ITU standards, at least the relevant ones, appear to be freely available.
+
 # Multimedia container formats
 
 *   `.mp4`: ISO/IEC 14496-12:2015 is available as a [zip file](https://standards.iso.org/ittf/PubliclyAvailableStandards/c068960_ISO_IEC_14496-12_2015.zip) that was once linked from ISO's publicly available standards page. (See this [archive.org copy](https://standards.iso.org/ittf/PubliclyAvailableStandards/) of that page.) [server/src/mp4.rs](https://github.com/scottlamb/moonfire-nvr/blob/master/server/src/mp4.rs) likely won't make any sense without at least skimming this standard.
