@@ -34,3 +34,9 @@ On-camera motion detection: In progress (see [issue #29](https://github.com/scot
   2. ONVIF PullPoint API. The camera appears to support this properly. Moonfire NVR doesn't currently implement it.
   3. ONVIF Basic Subscriptions. Untested. This is a poor API, as described [here](http://community.geniusvision.net/platform/cprndr/ta/onvifimpfaq/entry-h.tt7i90tcrqic.html).
   4. ONVIF/RTSP Metadata Streams. Note that Moonfire NVR doesn't support configuring or using these streams yet. In experiments, they appear to work on this camera with one caveat. The metadata configuration must have an `Events` element set, even though the [ONVIF Media Service Specification](https://www.onvif.org/specs/srv/media/ONVIF-Media-Service-Spec.pdf) section 5.23.31 says it's optional. Otherwise a `DESCRIBE` command will include no metadata stream.
+
+# Hikvision DS-2CD2043G0-I
+
+A more recent camera with similar resolution but a wider image. The same RTSP urls as for the DS-2CD2032 work with this camera. It can be configured with modern browsers.
+
+It has settings for Space and Time DNR (Digital Noise Reduction) which if used in conjunction with VBR can greatly reduce the bandwidth and thus the required storage, with minor impact on image quality.
