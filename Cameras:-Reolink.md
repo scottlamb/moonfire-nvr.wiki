@@ -9,9 +9,14 @@ Pros:
 Cons:
 
 *   Their firmware is buggier and less configurable than some other brands.
+*   The 8MP cameras come with firmware that uses a H.265 main stream. This is not compatible with Moonfire NVR; see [#33](https://github.com/scottlamb/moonfire-nvr/issues/33). Image quality is also likely to be poor, particularly at night. There are too many pixels on too small a sensor.
 *   The models Moonfire NVR's author has tried don't offer a mid-resolution stream that would be ideal for on-NVR analytics.
 *   No models with large sensors, so night image quality will suffer.
 *   [Not well-loved](https://ipcamtalk.com/threads/why-the-hate-for-reolink.44172/#post-406389) on the ipcamtalk.com forums.
+
+Recommendations:
+*   Prefer Reolink's 5MP models over their 8MP models.
+*   Contact Reolink support for updated firmware if Moonfire NVR logs warnings like the following: `Connecting via TCP to known-broken RTSP server "LIVE555 Streaming Media v2013.04.08"; See <https://github.com/scottlamb/retina/issues/17>. Consider using UDP instead!`
 
 Reolink cameras support three streaming protocols:
 
@@ -64,7 +69,7 @@ As of 2021-09-16, the latest released firmware uses `LIVE555 Streaming Media v20
 
 Not currently recommended. May improve with updated firmware.
 
-Basic compatibility: the firmware this camera ships with (`v3.0.0.177_21012107`, as of 19 Aug 2021) doesn't support H.264 on the main stream, only H.265. [Browsers don't support H.265](https://caniuse.com/hevc), and so neither does Moonfire NVR (see [#33](https://github.com/scottlamb/moonfire-nvr/issues/33)). However, if you write to Reolink support, they will send you a beta firmware which uses H.264 on the main stream, and so Moonfire NVR can support it.
+Basic compatibility: the firmware this camera ships with (`v3.0.0.177_21012107`, as of 19 Aug 2021) doesn't support H.264 on the main stream, only H.265. [Browsers don't support H.265](https://caniuse.com/hevc), and so neither does Moonfire NVR (see [#33](https://github.com/scottlamb/moonfire-nvr/issues/33)). However, if you write to Reolink support, they will send you a beta firmware which uses H.264 on the main stream, and so Moonfire NVR can support it. This beta firmware appears to be fairly buggy, though. When viewing through VLC, sometimes only there's only an image in the top third of the window, and/or the frame rate drops to near-zero.
 
 Future on-NVR analytics support: this planned feature will need a "Goldilocks" stream: high enough resolution to zoom in on a portion of the image and run an object detection model, low enough resolution and frame rate that the NVR machine can decode streams from all cameras in real time. This camera doesn't have one:
 
