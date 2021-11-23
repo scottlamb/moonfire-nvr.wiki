@@ -13,7 +13,7 @@ Moonfire NVR implements or uses various standards. They can be hard to track dow
 
 # Multimedia container formats
 
-*   `.mp4`: ISO/IEC 14496-12:2015 is available as a [zip file](https://standards.iso.org/ittf/PubliclyAvailableStandards/c068960_ISO_IEC_14496-12_2015.zip) that was once linked from ISO's publicly available standards page. (See this [archive.org copy](https://standards.iso.org/ittf/PubliclyAvailableStandards/) of that page.) [server/src/mp4.rs](https://github.com/scottlamb/moonfire-nvr/blob/master/server/src/mp4.rs) likely won't make any sense without at least skimming this standard.
+*   `.mp4`: ISO/IEC 14496-12:2015 is available as a [zip file](https://standards.iso.org/ittf/PubliclyAvailableStandards/c068960_ISO_IEC_14496-12_2015.zip) that was once linked from ISO's publicly available standards page. (See this [archive.org copy](https://web.archive.org/web/20200312000302/https://standards.iso.org/ittf/PubliclyAvailableStandards/) of that page.) [server/src/mp4.rs](https://github.com/scottlamb/moonfire-nvr/blob/master/server/src/mp4.rs) likely won't make any sense without at least skimming this standard.
 
 # Video codecs
 
@@ -21,7 +21,7 @@ Moonfire NVR mostly avoids knowing too much about video codecs. It doesn't encod
 
 *   H.264
     *   ISO/IEC 14496-10:2014 is available as a [zip file](https://standards.iso.org/ittf/PubliclyAvailableStandards/c066069_ISO_IEC_14496-10_2014.zip) on ISO's [publicly available standards page](https://standards.iso.org/ittf/PubliclyAvailableStandards/) page. Parts of this help understand [server/src/h264.rs](https://github.com/scottlamb/moonfire-nvr/blob/master/server/src/h264.rs).
-    *   ISO/IEC 14496-15 describes how H.264 is encoded into `.mp4` files. I can't find a free, legal copy of the published standard. However, [this working draft](https://www.itscj.ipsj.or.jp/sc29/open/29view/29n12786t.doc) is likely nearly identical to one. There's a summary of the most important parts and some other relevant links on [this blog post](http://neurocline.github.io/dev/2016/07/28/video-and-containers.html).
+    *   ISO/IEC 14496-15 describes how H.264 is encoded into `.mp4` files. I can't find a free, legal copy of the published standard. ~~However, [this working draft](https://www.itscj.ipsj.or.jp/sc29/open/29view/29n12786t.doc) is likely nearly identical to one.~~ [**edit:** No, that's just an amendment. Still need to find a good copy of this.] There's a summary of the most important parts and some other relevant links on [this blog post](http://neurocline.github.io/dev/2016/07/28/video-and-containers.html).
 *   H.265: free download from [T-REC-H.265](https://www.itu.int/rec/T-REC-H.265) on ITU's website. Not yet implemented; see [#33](https://github.com/scottlamb/moonfire-nvr/issues/33).
 
 # Audio codecs
