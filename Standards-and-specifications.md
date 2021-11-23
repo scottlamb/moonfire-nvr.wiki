@@ -8,7 +8,7 @@ Moonfire NVR implements or uses various standards. They can be hard to track dow
     *   ISO/IEC sometimes removes standards from their [publicly available standards page](https://standards.iso.org/ittf/PubliclyAvailableStandards/), but [archive.org remembers](https://web.archive.org/web/*/https://standards.iso.org/ittf/PubliclyAvailableStandards/).
     *   Sometimes there's an equivalent standard from another organization that is free. For example, ITU T.REC H.264 is word-for-word identical to ISO/IEC 14496-10. Even within the list of ISO/IEC standards, sometimes there are near-equivalent standards. I believe some of ISO/IEC 14496-* is based on ISO/IEC 13818-*.
     *   Sometimes you can find committee drafts of ISO/IEC standards which I'm told are effectively the same as the published standard, and possibly are redistributable (verify this first). Please edit this page if you have a reliable way of finding them.
-*   IETF RFCs are all freely available.
+    *   Your local library may be able to help you get free access. Eg [John Poole wrote](https://github.com/scottlamb/moonfire-nvr/issues/170#issuecomment-977051958) that while his local library doesn't have access, they found for him the closest library which does.
 *   ITU standards, at least the relevant ones, appear to be freely available.
 
 # Multimedia container formats
