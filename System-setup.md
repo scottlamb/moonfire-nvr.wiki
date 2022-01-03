@@ -131,7 +131,7 @@ same options described above can also be beneficial if the disks get too busy.
     reserve to 1% when creating the filesystem via `mkfs.ext4 -m 1` or after the
     fact via `tunefs -m 1`.
 
-You might also add `nofail` or `noauto` to `/etc/fstab` so that if the HDD is disconnected, broken, or corrupted, the system will still boot. (Caveat: due to a [bug](https://github.com/systemd/systemd/issues/20237), systemd versions prior to 250 will still go into emergency mode if the HDD is corrupted.) This allows you to ssh into the system to examine it, rather than needing a console. If you do this, make sure that the systemd service which starts Moonfire NVR has a `RequiresMountsFor=` line for the HDD. (If you are using Docker, use `sudo systemctl edit docker.service` to add this via a drop-in snippet.)
+You might also add `nofail` or `noauto` to `/etc/fstab` so that if the HDD is disconnected, broken, or corrupted, the system will still boot. (Caveat: due to a [bug](https://github.com/systemd/systemd/issues/20237), systemd versions prior to 250 will still go into emergency mode if the HDD is corrupted.) This allows you to ssh into the system to examine it, rather than needing a console. Make sure that the systemd service which starts Moonfire NVR has a `RequiresMountsFor=/path/to/mount` line for the HDD. (If you are using Docker, use `sudo systemctl edit docker.service` to add this via a drop-in snippet.)
 
 # Disable UAS
 
