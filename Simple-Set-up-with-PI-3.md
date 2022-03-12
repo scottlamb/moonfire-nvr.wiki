@@ -1,0 +1,1 @@
+This is a detailed opinionated guide to setting up oonfire-nvr using a Raspberry PI 3, separate hard drive for storage and very cheap IP Cameras.
