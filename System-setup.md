@@ -108,6 +108,9 @@ vigilant about write cycles.
     `sudo apt install blktrace`.) These tools aren't user-friendly but they
     can tell you exactly what's going on.
 
+*   consider using F2FS as it is designed from the ground up to increase flash 
+endurance and performance.
+
 ## Sample directory filesystems on hard disks
 
 Moonfire NVR writes to these filesystems continuously, keeping them nearly full
