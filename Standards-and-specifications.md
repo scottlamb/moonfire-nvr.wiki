@@ -21,7 +21,11 @@ Moonfire NVR mostly avoids knowing too much about video codecs. It doesn't encod
 
 *   H.264
     *   ISO/IEC 14496-10:2014 is available as a [zip file](https://standards.iso.org/ittf/PubliclyAvailableStandards/c066069_ISO_IEC_14496-10_2014.zip) on ISO's [publicly available standards page](https://standards.iso.org/ittf/PubliclyAvailableStandards/) page. Parts of this help understand [server/src/h264.rs](https://github.com/scottlamb/moonfire-nvr/blob/master/server/src/h264.rs).
-    *   ISO/IEC 14496-15 describes how H.264 is encoded into `.mp4` files. I can't find a free, legal copy of the published standard. ~~However, [this working draft](https://www.itscj.ipsj.or.jp/sc29/open/29view/29n12786t.doc) is likely nearly identical to one.~~ [**edit:** No, that's just an amendment. Still need to find a good copy of this.] There's a summary of the most important parts and some other relevant links on [this blog post](http://neurocline.github.io/dev/2016/07/28/video-and-containers.html).
+    *   ISO/IEC 14496-15 describes how H.264 is encoded into `.mp4` files. I can't find a free, legal copy of the published standard.
+        *   There's a summary of the most important parts and some other relevant links on [this blog post](http://neurocline.github.io/dev/2016/07/28/video-and-containers.html).
+        *   [Working draft of amendment 1: Enhanced carriage of HEVC and support of MVC with depth information](https://mpeg.chiariglione.org/standards/mpeg-4/carriage-nal-unit-structured-video-iso-base-media-file-format/wd-isoiec-14496), including an extended definition of `AVCDecoderConfigurationRecord`.
+        *   [Working draft of amendment 2: Carriage of high efficiency video coding (HEVC)](https://www.itscj.ipsj.or.jp/sc29/open/29view/29n12786t.doc)
+        *   [Recent meeting notes](https://www.mpegstandards.org/standards/MPEG-4/15/)
 *   H.265: free download from [T-REC-H.265](https://www.itu.int/rec/T-REC-H.265) on ITU's website. Not yet implemented; see [#33](https://github.com/scottlamb/moonfire-nvr/issues/33).
 
 # Audio codecs
