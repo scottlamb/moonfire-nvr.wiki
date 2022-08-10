@@ -1,6 +1,6 @@
 Sometimes it is not possible to run Moonfire NVR with RTSP cameras only. I describe here how I connected a MJPEG camera (basically, it should work with any format supported by [ffmpeg](https://ffmpeg.org/)):
 
-1. Install [rtsp-simple-server](https://github.com/aler9/rtsp-simple-server#docker), which is conveniently available as a Docker container. But since a format change of the video stream is necessary, [ffmpeg](https://ffmpeg.org/) must be added as [described here](https://github.com/aler9/rtsp-simple-server/discussions/278#discussioncomment-549104).
+1. Install [rtsp-simple-server](https://github.com/aler9/rtsp-simple-server#docker), which is conveniently available as a Docker container. But since a format change of the video stream is necessary, `ffmpeg` must be added as [described here](https://github.com/aler9/rtsp-simple-server/discussions/278#discussioncomment-549104).
 
 1. Edit `rtsp-simple-server.yml` and add something similiar to this at the end of the file (line breaks within the `ffmpeg` command included here for better readability, you have to remove them):
 
@@ -14,7 +14,7 @@ Sometimes it is not possible to run Moonfire NVR with RTSP cameras only. I descr
   runOnDemandRestart: yes
   runOnDemandCloseAfter: 120s
 ```
-This config is a little bit hacky (you might call it clever) as it publishes the `_main` and `_sub` stream from within one FFMPEG invocation.
+This config is a little bit hacky (you might call it clever) as it publishes the `_main` and `_sub` stream from within one `ffmpeg` invocation.
 
 The above snippet is valid for a Raspberry Pi 3B+ and 4 (`-vcodec h264_v4l2m2m` hardware accelerated codec, you'll need to start the Docker container with `--device /dev/video11:/dev/video11` to allow GPU access). Otherwise you have to use something like this (not hardware accelerated):
 ```
