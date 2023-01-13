@@ -13,12 +13,14 @@ Moonfire NVR implements or uses various standards. They can be hard to track dow
 
 # Multimedia container formats
 
-*   `.mp4`: ISO/IEC 14496-12:2015 is available as a [zip file](https://standards.iso.org/ittf/PubliclyAvailableStandards/c068960_ISO_IEC_14496-12_2015.zip) that was once linked from ISO's publicly available standards page. (See this [archive.org copy](https://web.archive.org/web/20200312000302/https://standards.iso.org/ittf/PubliclyAvailableStandards/) of that page.) [server/src/mp4.rs](https://github.com/scottlamb/moonfire-nvr/blob/master/server/src/mp4.rs) likely won't make any sense without at least skimming this standard.
+*   `.mp4` / ISO Base Media File Format (ISO-BMFF): ISO/IEC 14496-12:2015 is available as a [zip file](https://standards.iso.org/ittf/PubliclyAvailableStandards/c068960_ISO_IEC_14496-12_2015.zip) that was once linked from ISO's publicly available standards page. (See this [archive.org copy](https://web.archive.org/web/20200312000302/https://standards.iso.org/ittf/PubliclyAvailableStandards/) of that page.) [server/src/mp4.rs](https://github.com/scottlamb/moonfire-nvr/blob/master/server/src/mp4.rs) likely won't make any sense without at least skimming this standard.
     *   Common Media Application Format (CMAF). Specified in ISO 23000-19. A [draft](https://mpeg.chiariglione.org/standards/mpeg-a/common-media-application-format) is freely available.
 *   MPEG2 (including MPEG-TS): specified by ISO 13181-1 or [ITU T-REC-H.222.0](https://www.itu.int/rec/T-REC-H.222.0).
     *   The [08/18 revision of T-REC-H.222.0](https://www.itu.int/rec/T-REC-H.222.0-201808-S/en) is available for free.
     *   [H.222.0 2000 amendment 3](https://www.itu.int/rec/T-REC-H.222.0-200403-S!Amd3/en) specifies conveyance of H.264 over MPEG2.
-*   HTTP Live Streaming (HLS): specified in [RFC 8216](https://www.rfc-editor.org/rfc/rfc8216.html). A [newer draft](https://datatracker.ietf.org/doc/html/draft-pantos-hls-rfc8216bis) includes extensions such as LL-HLS.
+*   HTTP Live Streaming (HLS):
+    *   Specified in [RFC 8216](https://www.rfc-editor.org/rfc/rfc8216.html). A [newer draft](https://datatracker.ietf.org/doc/html/draft-pantos-hls-rfc8216bis) includes extensions such as LL-HLS (low-latency HLS).
+    *   Apple has [a developer-focused website](https://developer.apple.com/documentation/http_live_streaming).
 
 # Video codecs
 
