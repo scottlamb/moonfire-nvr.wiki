@@ -9,11 +9,16 @@ Moonfire NVR implements or uses various standards. They can be hard to track dow
     *   Sometimes there's an equivalent standard from another organization that is free. For example, ITU T.REC H.264 is word-for-word identical to ISO/IEC 14496-10. Even within the list of ISO/IEC standards, sometimes there are near-equivalent standards. I believe some of ISO/IEC 14496-* is based on ISO/IEC 13818-*.
     *   Sometimes you can find committee drafts of ISO/IEC standards which I'm told are effectively the same as the published standard, and possibly are redistributable (verify this first). Please edit this page if you have a reliable way of finding them.
     *   Your local library may be able to help you get free access. Eg [John Poole wrote](https://github.com/scottlamb/moonfire-nvr/issues/170#issuecomment-977051958) that while his local library doesn't have access, they found for him the closest library which does.
-*   ITU standards, at least the relevant ones, appear to be freely available.
+*   Many ITU standards are freely available, at least older versions.
 
 # Multimedia container formats
 
 *   `.mp4`: ISO/IEC 14496-12:2015 is available as a [zip file](https://standards.iso.org/ittf/PubliclyAvailableStandards/c068960_ISO_IEC_14496-12_2015.zip) that was once linked from ISO's publicly available standards page. (See this [archive.org copy](https://web.archive.org/web/20200312000302/https://standards.iso.org/ittf/PubliclyAvailableStandards/) of that page.) [server/src/mp4.rs](https://github.com/scottlamb/moonfire-nvr/blob/master/server/src/mp4.rs) likely won't make any sense without at least skimming this standard.
+    *   Common Media Application Format (CMAF). Specified in ISO 23000-19. A [draft](https://mpeg.chiariglione.org/standards/mpeg-a/common-media-application-format) is freely available.
+*   MPEG2 (including MPEG-TS): specified by ISO 13181-1 or [ITU T-REC-H.222.0](https://www.itu.int/rec/T-REC-H.222.0).
+    *   The [08/18 revision of T-REC-H.222.0](https://www.itu.int/rec/T-REC-H.222.0-201808-S/en) is available for free.
+    *   [H.222.0 2000 amendment 3](https://www.itu.int/rec/T-REC-H.222.0-200403-S!Amd3/en) specifies conveyance of H.264 over MPEG2.
+*   HTTP Live Streaming (HLS): specified in [RFC 8216](https://www.rfc-editor.org/rfc/rfc8216.html). A [newer draft](https://datatracker.ietf.org/doc/html/draft-pantos-hls-rfc8216bis) includes extensions such as LL-HLS.
 
 # Video codecs
 
