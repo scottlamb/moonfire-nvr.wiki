@@ -50,10 +50,13 @@ These specifications have information that would be helpful in implementing many
 *   consuming on-camera video analytics and audio analytics. (The `vnd.onvif.metadata` RTSP stream appears to be the most well-supported way to do this.)
 *   configuring the cameras from the Moonfire NVR UI, including video/audio configuration and analytics.
 
-# RTSP streaming standards
+# Streaming protocols standards
 
-*   [RFC 2326](https://datatracker.ietf.org/doc/html/rfc2326) defines RTSP/1.0, the version used by ONVIF IP cameras. It's defined in terms of other protocols, including SDP and RTP.
-*   [RFC 3550](https://datatracker.ietf.org/doc/html/rfc3550) defines RTP.
-*   [RFC 8866](https://datatracker.ietf.org/doc/html/rfc8866) defines SDP.
-*   [RFC 6184](https://datatracker.ietf.org/doc/html/rfc6184) defines the payload format for H.264 over RTP.
-*   [RFC 3640](https://datatracker.ietf.org/doc/html/rfc3640) defines the payload format for AAC over RTP. (It also defines the payload format for the older mp4 video format. This is different from H.264, and no one uses it anymore.)
+*   RTSP
+    *   [RFC 2326](https://datatracker.ietf.org/doc/html/rfc2326) defines RTSP/1.0, the version used by ONVIF IP cameras. It's defined in terms of other protocols, including SDP and RTP.
+    *   [RFC 3550](https://datatracker.ietf.org/doc/html/rfc3550) defines RTP.
+    *   [RFC 8866](https://datatracker.ietf.org/doc/html/rfc8866) defines SDP.
+    *   [RFC 6184](https://datatracker.ietf.org/doc/html/rfc6184) defines the payload format for H.264 over RTP.
+    *   [RFC 3640](https://datatracker.ietf.org/doc/html/rfc3640) defines the payload format for AAC over RTP. (It also defines the payload format for the older mp4 video format. This is different from H.264, and no one uses it anymore.)
+*   RTMP
+    *   [https://github.com/veovera/enhanced-rtmp] updates RTMP to include support for H.265/HEVC, VP9, and AV1 codecs. This support is [implemented in OBS Studio](https://www.phoronix.com/news/OBS-Studio-AV1-HEVC-RTMP).
