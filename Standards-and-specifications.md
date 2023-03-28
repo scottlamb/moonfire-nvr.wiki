@@ -50,7 +50,7 @@ These specifications have information that would be helpful in implementing many
 *   consuming on-camera video analytics and audio analytics. (The `vnd.onvif.metadata` RTSP stream appears to be the most well-supported way to do this.)
 *   configuring the cameras from the Moonfire NVR UI, including video/audio configuration and analytics.
 
-# Streaming protocols standards
+# Streaming protocols
 
 *   RTSP
     *   [RFC 2326](https://datatracker.ietf.org/doc/html/rfc2326) defines RTSP/1.0, the version used by ONVIF IP cameras. It's defined in terms of other protocols, including SDP and RTP.
