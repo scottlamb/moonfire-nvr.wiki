@@ -16,6 +16,8 @@ Sometimes it is not possible to run Moonfire NVR with RTSP cameras only. I descr
 ```
 This config is a little bit hacky (you might call it clever) as it publishes the `_main` and `_sub` stream from within one `ffmpeg` invocation.
 
+After initial setup, you might want to decrease the ffmpeg log level (`ffmpeg -loglevel quiet ...`) to not have your disk beeing filled up with logs.
+
 The above snippet is valid for a Raspberry Pi 3B+ and 4 (`-vcodec h264_v4l2m2m` hardware accelerated codec, you'll need to start the Docker container with `--device /dev/video11:/dev/video11` to allow GPU access). Otherwise you have to use something like this (not hardware accelerated):
 ```
     -map '[outM]' -vcodec libx264 -tune zerolatency -preset ultrafast -f rtsp rtsp://localhost:$RTSP_PORT/$G1_main
