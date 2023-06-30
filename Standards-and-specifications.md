@@ -21,6 +21,7 @@ Moonfire NVR implements or uses various standards. They can be hard to track dow
 *   HTTP Live Streaming (HLS):
     *   Specified in [RFC 8216](https://www.rfc-editor.org/rfc/rfc8216.html). A [newer draft](https://datatracker.ietf.org/doc/html/draft-pantos-hls-rfc8216bis) includes extensions such as LL-HLS (low-latency HLS).
     *   Apple has [a developer-focused website](https://developer.apple.com/documentation/http_live_streaming).
+    *   Akamai has a [blog entry](https://www.akamai.com/blog/performance/-using-ll-hls-with-byte-range-addressing-to-achieve-interoperabi) describing approaches for taking advantage of the LL-HLS extensions.
 
 # Video codecs
 
