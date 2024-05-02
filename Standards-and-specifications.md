@@ -18,10 +18,6 @@ Moonfire NVR implements or uses various standards. They can be hard to track dow
 *   MPEG2 (including MPEG-TS): specified by ISO 13181-1 or [ITU T-REC-H.222.0](https://www.itu.int/rec/T-REC-H.222.0).
     *   The [08/18 revision of T-REC-H.222.0](https://www.itu.int/rec/T-REC-H.222.0-201808-S/en) is available for free.
     *   [H.222.0 2000 amendment 3](https://www.itu.int/rec/T-REC-H.222.0-200403-S!Amd3/en) specifies conveyance of H.264 over MPEG2.
-*   HTTP Live Streaming (HLS):
-    *   Specified in [RFC 8216](https://www.rfc-editor.org/rfc/rfc8216.html). A [newer draft](https://datatracker.ietf.org/doc/html/draft-pantos-hls-rfc8216bis) includes extensions such as LL-HLS (low-latency HLS).
-    *   Apple has [a developer-focused website](https://developer.apple.com/documentation/http_live_streaming).
-    *   Akamai has a [blog entry](https://www.akamai.com/blog/performance/-using-ll-hls-with-byte-range-addressing-to-achieve-interoperabi) describing approaches for taking advantage of the LL-HLS extensions.
 
 # Video codecs
 
@@ -61,3 +57,12 @@ These specifications have information that would be helpful in implementing many
     *   [RFC 3640](https://datatracker.ietf.org/doc/html/rfc3640) defines the payload format for AAC over RTP. (It also defines the payload format for the older mp4 video format. This is different from H.264, and no one uses it anymore.)
 *   RTMP
     *   https://github.com/veovera/enhanced-rtmp updates RTMP to include support for H.265/HEVC, VP9, and AV1 codecs. This support is [implemented in OBS Studio](https://www.phoronix.com/news/OBS-Studio-AV1-HEVC-RTMP).
+*   HTTP Live Streaming (HLS)
+    *   Specified in [RFC 8216](https://www.rfc-editor.org/rfc/rfc8216.html). A [newer draft](https://datatracker.ietf.org/doc/html/draft-pantos-hls-rfc8216bis) includes extensions such as LL-HLS (low-latency HLS).
+    *   Apple has [a developer-focused website](https://developer.apple.com/documentation/http_live_streaming).
+    *   Akamai has a [blog entry](https://www.akamai.com/blog/performance/-using-ll-hls-with-byte-range-addressing-to-achieve-interoperabi) describing approaches for taking advantage of the LL-HLS extensions.
+*  MoQ (Media over QUIC) – a promising but still-evolving standard. ([github org](https://github.com/moq-wg), [official IETF working group info](https://datatracker.ietf.org/wg/moq/documents/))
+   *   tranport layer ([github repo](https://github.com/moq-wg/moq-transport), [latest editor's draft](https://moq-wg.github.io/moq-transport/draft-ietf-moq-transport.html), [official IETF status](https://datatracker.ietf.org/doc/draft-ietf-moq-transport/))
+   *   catalog format ([github](https://github.com/moq-wg/catalog-format), [editor's drafts](https://moq-wg.github.io/catalog-format/), [official IETF status](https://datatracker.ietf.org/doc/draft-wilaw-moq-catalogformat/))
+   *   CMAF packaging format ([github](https://github.com/wilaw/moq-cmaf-packaging), [latest editor's draft](https://wilaw.github.io/moq-cmaf-packaging/draft-wilaw-moq-cmafpackaging.html), [official IETF status](https://datatracker.ietf.org/doc/html/draft-wilaw-moq-cmafpackaging-00))
+   *   LOC — "low-overhead container" — a simple container format that is meant to make it easy to stuff media data into WebCodecs browser-side ([github](https://datatracker.ietf.org/doc/draft-mzanaty-moq-loc/), [official IETF status](https://datatracker.ietf.org/doc/draft-mzanaty-moq-loc/))
