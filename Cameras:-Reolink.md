@@ -82,6 +82,18 @@ Ideally Reolink would support three configurable streams (as some other brands' 
 *   a medium-resolution, low-frame rate (or temporal SVC-enabled) stream for on-NVR analytics. 1280x720 or 1920x1080 at 5 fps might be about right.
 *   a low-resolution stream for mobile live streams.
 
+## Reolink Video Doorbell PoE
+
+Both main and sub streams work with the improvements added in moonfire-nvr [v0.7.16](https://github.com/scottlamb/moonfire-nvr/releases/tag/v0.7.16) using the RTSP URIs streams specified below.
+
+> It was tested on [Reolink Video Doorbell PoE model](https://reolink.com/us/product/reolink-video-doorbell/#specifications), with recording only and no audio, both live view and recording works as expected.
+
+RTSP URIs:
+   * main stream: `rtsp://<ip>:<port>/h264Preview_01_main` (eg: `rtsp://192.168.3.40:554/h264Preview_01_main`).
+
+   * sub stream: `rtsp://<ip>:<port>/h264Preview_01_sub` (eg: `rtsp://192.168.3.40:554/h264Preview_01_sub`).
+
+
 ## Running custom firmware on the camera
 
 *   [Hacking Reolink cameras for fun and profit](https://www.thirtythreeforty.net/posts/2020/05/hacking-reolink-cameras-for-fun-and-profit/), describe George Hilliard's "pwning" [owning] the operating system within a Reolink camera by desoldering the flash and replacing it with a socket. He then proceeded to reverse-engineer the Baichuan protocol.
