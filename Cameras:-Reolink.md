@@ -93,6 +93,16 @@ RTSP URIs:
 
    * sub stream: `rtsp://<ip>:<port>/h264Preview_01_sub` (eg: `rtsp://192.168.3.40:554/h264Preview_01_sub`).
 
+Camera details;
+
+- Model: Reolink Video Doorbell PoE
+- UID: < redacted >
+- Item No.: D340P
+- Build No.build: 2401262241
+- Hardware No.: DB_566128M5MP_P
+- Config Version: v3.0.0.0
+- Firmware Version: v3.0.0.3215_2401262241
+- Details: DB_566128M5MP_PS10E1W0111
 
 ## Running custom firmware on the camera
 
