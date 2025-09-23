@@ -30,7 +30,7 @@ Moonfire NVR mostly avoids knowing too much about video codecs. It doesn't encod
         *   [Working draft of amendment 1: Enhanced carriage of HEVC and support of MVC with depth information](https://mpeg.chiariglione.org/standards/mpeg-4/carriage-nal-unit-structured-video-iso-base-media-file-format/wd-isoiec-14496), including an extended definition of `AVCDecoderConfigurationRecord`.
         *   [Working draft of amendment 2: Carriage of high efficiency video coding (HEVC)](https://www.itscj.ipsj.or.jp/sc29/open/29view/29n12786t.doc)
         *   [Recent meeting notes](https://www.mpegstandards.org/standards/MPEG-4/15/)
-*   H.265: free download from [T-REC-H.265](https://www.itu.int/rec/T-REC-H.265) on ITU's website. Not yet implemented; see [#33](https://github.com/scottlamb/moonfire-nvr/issues/33).
+*   H.265: free download from [T-REC-H.265](https://www.itu.int/rec/T-REC-H.265) on ITU's website.
 
 # Audio codecs
 
