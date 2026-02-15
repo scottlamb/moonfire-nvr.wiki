@@ -32,18 +32,18 @@ The gold standard for reporting a network interoperability problem is a packet c
 
 ## A warning
 
-Packet captures contain information you might not want to share with the whole Internet:</summary>
+Packet captures contain information you might not want to share with the whole Internet:
 
 * your camera's password. (It's not in plaintext, but HTTP digest authentication does not use strong cryptography by today's standards.)
 * IP addresses and MACs of your camera, your Moonfire machine, and sometimes routers between.
 * any actual video and audio that made it through.
+* unrelated network traffic, depending on your filter expression. (Below we show how to make a filter to avoid this.)
 
 It's okay if you don't feel comfortable putting this information in a Github issue attachment:
 
 * Moonfire's author is happy to receive packet captures privately (email slamb@slamb.org) and keep these details confidential.
 * There are likely techniques we could use to redact data.
 * Moonfire's author would also be happy to talk you through analyzing the packet capture yourself.
-</details>
 
 ## How to capture
 
@@ -78,3 +78,9 @@ $ sudo tcpdump -Uw bad-capture.pcap -i surveil 'host 192.168.5.102'
 ...wait for the problem to occur, then...
 ^C (hit ctrl-C to stop the capture)
 ```
+
+Then you can open the file with Wireshark to see that it...
+
+* captured packets going to and from the camera at all
+* captured the time range Moonfire is complaining about
+* captured only data you're comfortable sharing
