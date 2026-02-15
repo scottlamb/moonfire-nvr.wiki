@@ -23,6 +23,8 @@ These errors are meant to both describe the error and help find the right spot w
 
 # Packet captures
 
+> pcap files are like freshly baked chocolate chip cookies. Everybody loves them. — [Julia Evans](https://jvns.ca/blog/2016/03/16/tcpdump-is-amazing/)
+
 The gold standard for reporting a network interoperability problem is a packet capture: a record of every data packet sent at the IP (or even Ethernet) level between the devices in question. There are many ways packet captures are helpful:
 
 * They give the full session context to help understand the error and reproduce the scenario in unit tests.
