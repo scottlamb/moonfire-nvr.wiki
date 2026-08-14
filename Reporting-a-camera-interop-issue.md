@@ -30,6 +30,9 @@ The gold standard for reporting a network interoperability problem is a packet c
 * They give the full session context to help understand the error and reproduce the scenario in unit tests.
 * They can show lower-level problems than are visible to Moonfire itself. For example, if the TCP window fills, and then the cameras' socket send buffer fills, cameras often will just skip bytes, messing up the RTSP framing. This TCP-level effect isn't visible to the receiver (Moonfire) but is clear in the packet capture.
 * They can capture sessions initiated not just by Moonfire but by other software that might interoperate with the cameras successfully: ffmpeg, gstreamer, VLC, MediaMTX, etc.
+  * On a typical Debian, Ubuntu, or Raspberry Pi based OS, ffmpeg can be installed with `sudo apt-get install ffmpeg`
+  * On a Mac with [Homebrew](https://brew.sh/), ffmpeg can be installed with `brew install ffmpeg`
+  * This command will tell ffmpeg to connect to a camera via TCP for 30 seconds and throw away the resulting video: `ffmpeg -rtsp_transport tcp -i 'rtsp://USER:PASS@...' -t 30 -f null`
 * They can be fed into the many tools designed to examine packet captures.
 
 ## A warning
